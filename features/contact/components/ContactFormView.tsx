@@ -20,7 +20,7 @@ export function ContactFormView({ formAction, state }: ContactFormViewProps) {
       <TextareaField label="Your Message" id="message" rows={5} required />
       <button
         type="submit"
-        className="min-h-12 w-full bg-site-accent px-6 py-3 text-base font-semibold text-site-background transition-colors hover:bg-white sm:w-auto"
+        className="min-h-12 w-full bg-site-red px-6 py-3 text-base font-semibold text-site-white transition-colors hover:bg-site-white hover:text-site-navy sm:w-auto"
       >
         Send Message
       </button>

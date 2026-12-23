@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { siteConfig } from "@/config/site";
 import { SiteHeader } from "@/features/header";
 import { portfolioData } from "@/features/portfolio";
 
@@ -22,10 +23,29 @@ export async function generateMetadata({ params }: ArtifactPageProps): Promise<M
     return {};
   }
 
+  const title = `${project.description.name} | Artifacts | ${siteConfig.name}`;
+  const description = project.description.title;
+  const url = `/artifacts/${project.id}`;
+
   return {
-    title: `${project.description.name} | Artifacts | Shayan Heidary`,
-    description: project.description.title,
+    title,
+    description,
     alternates: { canonical: `/artifacts/${project.id}` },
+    openGraph: {
+      type: "website",
+      locale: siteConfig.locale,
+      siteName: `${siteConfig.name} Portfolio`,
+      title,
+      description,
+      url,
+      images: [siteConfig.socialImage],
+    },
+    twitter: {
+      card: "summary",
+      title,
+      description,
+      images: [siteConfig.socialImage.url],
+    },
   };
 }
 
@@ -36,6 +56,8 @@ export default async function ArtifactPage({ params }: ArtifactPageProps) {
   if (!project) {
     notFound();
   }
+
+  const imageAlt = project.imageAlt ?? `${project.description.name} project preview`;
 
   return (
     <>
@@ -58,16 +80,28 @@ export default async function ArtifactPage({ params }: ArtifactPageProps) {
             {project.description.title}
           </p>
 
-          <div className="relative mt-12 aspect-[16/10] w-full overflow-hidden border border-site-white/20 bg-site-navy sm:aspect-[16/8]">
-            <Image
-              src={project.img}
-              alt={project.imageAlt ?? `${project.description.name} project preview`}
-              fill
-              priority
-              sizes="(max-width: 1152px) calc(100vw - 3rem), 1152px"
-              quality={80}
-              className="object-cover"
-            />
+          <div className="relative mt-12 flex aspect-[16/10] w-full items-center justify-center overflow-hidden border border-site-white/20 bg-site-navy sm:aspect-[16/8]">
+            {project.imageFit === "contain" ? (
+              <Image
+                src={project.img}
+                alt={imageAlt}
+                width={200}
+                height={200}
+                priority
+                quality={80}
+                className="h-[200px] w-[200px] object-contain"
+              />
+            ) : (
+              <Image
+                src={project.img}
+                alt={imageAlt}
+                fill
+                priority
+                sizes="(max-width: 1152px) calc(100vw - 3rem), 1152px"
+                quality={80}
+                className="object-cover"
+              />
+            )}
           </div>
 
           <div className="mt-12 grid gap-10 border-t border-site-white/20 pt-10 md:grid-cols-[minmax(0,1fr)_18rem]">

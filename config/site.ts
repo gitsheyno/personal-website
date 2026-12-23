@@ -1,24 +1,35 @@
+import { profile } from "@/config/profile";
+
 const fallbackSiteUrl = "https://sheyno.vercel.app";
 
 export const siteConfig = {
-  name: "Shayan Heidary",
-  title: "Shayan Heidary | Frontend Engineer & React Developer",
+  name: profile.name,
+  title: `Software Engineer | Full-Stack Engineer | Frontend Engineer — ${profile.name}`,
   description:
-    "Portfolio of Shayan Heidary, a Frontend Engineer in Germany specializing in React, Next.js, TypeScript, scalable UI architecture, and full-stack web applications.",
+    `${profile.name} is a Software Engineer in Bochum, Germany, building full-stack and frontend software for e-commerce, logistics, and data-intensive applications.`,
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? fallbackSiteUrl).replace(/\/$/, ""),
   locale: "en_US",
+  socialImage: {
+    url: "/shayan-portrait-library.jpeg",
+    width: 719,
+    height: 1280,
+    alt: `Portrait of ${profile.name}, Software Engineer`,
+  },
   keywords: [
-    "Shayan Heidary",
+    profile.name,
+    "Software Engineer",
+    "Full-Stack Engineer",
     "Frontend Engineer",
-    "React Developer",
-    "Next.js Developer",
-    "TypeScript Developer",
-    "Full-Stack Developer",
-    "Software Engineer Germany",
-    "Scalable UI Architecture",
+    "Software Engineer Bochum",
+    "E-commerce Software",
+    "Logistics Software",
+    "Data-Intensive Applications",
+    "TypeScript",
+    "Next.js",
+    "React",
   ],
   socialLinks: [
-    "https://github.com/gitsheyno",
-    "https://de.linkedin.com/in/shayan-heidary",
+    profile.socialLinks.github,
+    profile.socialLinks.linkedin,
   ],
 } as const;

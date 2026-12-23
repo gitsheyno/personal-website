@@ -33,20 +33,13 @@ export const metadata: Metadata = {
     siteName: `${siteConfig.name} Portfolio`,
     title: siteConfig.title,
     description: siteConfig.description,
-    images: [
-      {
-        url: "/og.jpg",
-        width: 1200,
-        height: 630,
-        alt: `${siteConfig.name} — Frontend Engineer and React Developer`,
-      },
-    ],
+    images: [siteConfig.socialImage],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: siteConfig.title,
     description: siteConfig.description,
-    images: ["/og.jpg"],
+    images: [siteConfig.socialImage.url],
   },
   robots: {
     index: true,

@@ -59,6 +59,19 @@ export const portfolioData: PortfolioItem[] = [
     category: "web-app",
   },
   {
+    id: "pickshare-logistics-tools",
+    description: {
+      name: "Pickshare Logistics Tools (Internal)",
+      title: "Booking workflows and delivery-performance dashboards",
+    },
+    img: "/pickshare.jpeg",
+    imageAlt: "Pickshare logo",
+    imageFit: "contain",
+    technologies: ["React", "Next.js", "TypeScript", "Node.js", "Recharts", "REST APIs"],
+    links: {},
+    category: "web-app",
+  },
+  {
     id: "druckhaus-management-panel",
     description: {
       name: "Druckhaus Management Panel (Internal)",

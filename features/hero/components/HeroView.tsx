@@ -77,13 +77,13 @@ export function HeroView({ content }: HeroViewProps) {
                 See the work
                 <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" aria-hidden="true" />
               </Link>
-              <a
-                href={content.socialLinks.email}
+              <Link
+                href="/contact"
                 className="inline-flex min-h-12 items-center justify-center gap-2 border border-site-white/40 px-6 text-sm font-bold text-site-white transition-colors hover:border-site-white hover:bg-site-white/10"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 Recruiter? Get in touch
-              </a>
+              </Link>
             </div>
           </div>
 

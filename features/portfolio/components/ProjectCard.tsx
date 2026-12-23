@@ -1,35 +1,39 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 import type { PortfolioItem } from "../portfolio.types";
 
 interface ProjectCardProps {
   project: PortfolioItem;
+  theme?: "dark" | "light";
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, theme = "dark" }: ProjectCardProps) {
+  const light = theme === "light";
+
   return (
-    <article className="grid gap-6 border-b border-site-white/20 py-8 md:grid-cols-[minmax(0,1fr)_15rem] md:items-center md:gap-10">
+    <article className={cn("grid gap-6 border-b py-8 md:grid-cols-[minmax(0,1fr)_15rem] md:items-center md:gap-10", light ? "border-site-navy/20" : "border-site-white/20")}>
       <div>
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-site-white/60">
+        <p className={cn("text-xs font-bold uppercase tracking-[0.16em]", light ? "text-zinc-600" : "text-site-white/60")}>
           {project.category.replace("-", " ")}
         </p>
-        <h2 className="mt-3 text-2xl font-semibold tracking-[-0.035em] text-site-white sm:text-3xl">
+        <h2 className={cn("mt-3 text-2xl font-semibold tracking-[-0.035em] sm:text-3xl", light ? "text-site-navy" : "text-site-white")}>
           <Link
             href={`/artifacts/${project.id}`}
-            className="transition-colors hover:text-site-white/70"
+            className={cn("transition-colors", light ? "hover:text-site-navy/70" : "hover:text-site-white/70")}
           >
             {project.description.name}
           </Link>
         </h2>
-        <p className="mt-3 max-w-2xl text-base leading-7 text-site-white/75">
+        <p className={cn("mt-3 max-w-2xl text-base leading-7", light ? "text-zinc-700" : "text-site-white/75")}>
           {project.description.title}
         </p>
         <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
           {project.technologies.map((technology) => (
             <li
               key={technology}
-              className="border border-site-white/25 px-2.5 py-1 text-xs text-site-white/75"
+              className={cn("border px-2.5 py-1 text-xs", light ? "border-site-navy/25 text-zinc-700" : "border-site-white/25 text-site-white/75")}
             >
               {technology}
             </li>
@@ -37,7 +41,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </ul>
         <Link
           href={`/artifacts/${project.id}`}
-          className="mt-6 inline-flex min-h-11 items-center gap-1 text-sm font-bold text-site-white underline decoration-site-red underline-offset-4 transition-colors hover:text-site-white/70"
+          className={cn("mt-6 inline-flex min-h-11 items-center gap-1 text-sm font-bold underline underline-offset-4 transition-colors", light ? "text-site-navy hover:text-site-navy/70" : "text-site-white decoration-site-red hover:text-site-white/70")}
         >
           View artifact <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           <span className="sr-only">: {project.description.name}</span>
@@ -46,7 +50,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       <Link
         href={`/artifacts/${project.id}`}
         aria-label={`View ${project.description.name} artifact`}
-        className="relative block aspect-[16/10] overflow-hidden border border-site-white/20 bg-site-navy"
+        className={cn("relative block aspect-[16/10] overflow-hidden border bg-site-navy", light ? "border-site-navy/20" : "border-site-white/20")}
       >
         <Image
           src={project.img}
@@ -54,7 +58,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           fill
           sizes="(max-width: 768px) calc(100vw - 2.5rem), 240px"
           quality={80}
-          className="object-cover transition-transform duration-300 hover:scale-[1.025] motion-reduce:transition-none"
+          className={cn(project.imageFit === "contain" ? "object-contain" : "object-cover", "transition-transform duration-300 hover:scale-[1.025] motion-reduce:transition-none")}
         />
       </Link>
     </article>

@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { profile } from "@/config/profile";
 
 const profilePageSchema = {
   "@context": "https://schema.org",
@@ -12,21 +13,22 @@ const profilePageSchema = {
     "@id": `${siteConfig.url}/#person`,
     name: siteConfig.name,
     url: siteConfig.url,
-    jobTitle: "Frontend Engineer",
+    jobTitle: "Software Engineer",
     worksFor: {
       "@type": "Organization",
-      name: "Druckhaus GmbH",
+      name: profile.currentCompany,
     },
     sameAs: siteConfig.socialLinks,
     knowsAbout: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "JavaScript",
-      "Frontend Engineering",
+      "Software Engineering",
       "Full-Stack Development",
-      "Responsive Web Design",
-      "UI Architecture",
+      "Frontend Engineering",
+      "E-commerce",
+      "Logistics Software",
+      "Data-Intensive Applications",
+      "TypeScript",
+      "Next.js",
+      "React",
       "Web Performance",
     ],
   },

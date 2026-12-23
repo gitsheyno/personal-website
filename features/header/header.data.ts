@@ -6,10 +6,9 @@ import type {
 import { profile } from "@/config/profile";
 
 export const navigationItems: NavigationItem[] = [
-  { label: "Experiences", href: "/#experiences" },
-  { label: "Services", href: "/#skills" },
+  { label: "About", href: "/about" },
   { label: "Artifacts", href: "/artifacts" },
-  { label: "Contacts", href: "/#contacts" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const headerContact: HeaderContact = {

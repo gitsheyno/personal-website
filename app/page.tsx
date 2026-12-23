@@ -1,10 +1,5 @@
 import { SiteHeader } from "@/features/header";
-import {
-  ContactSection,
-  ExperienceSection,
-  HeroSection,
-  SkillsSection,
-} from "@/features";
+import { HeroSection } from "@/features";
 import { PortfolioPreview } from "@/features/portfolio";
 
 export default function HomePage() {
@@ -13,10 +8,7 @@ export default function HomePage() {
       <SiteHeader />
       <main>
         <HeroSection />
-        <ExperienceSection />
-        <SkillsSection />
         <PortfolioPreview />
-        <ContactSection />
       </main>
     </>
   );

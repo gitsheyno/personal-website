@@ -13,7 +13,7 @@ export interface HeroContent {
   currentRole: string;
   currentCompany: string;
   currentCompanyUrl: string;
-  roles: string[];
+  roles: readonly string[];
   location: string;
   workModes: string;
   socialLinks: SocialLinks;

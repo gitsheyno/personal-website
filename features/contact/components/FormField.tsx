@@ -2,7 +2,7 @@ import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 const controlStyles =
-  "site-control min-h-12 w-full rounded-none bg-site-background px-3.5 py-3 text-base text-site-text transition-colors placeholder:text-site-subtle hover:border-zinc-300 focus:border-site-accent focus:outline-none focus:ring-2 focus:ring-cyan-300/60";
+  "min-h-12 w-full rounded-none border border-site-white/35 bg-site-navy px-3.5 py-3 text-base text-site-white transition-colors placeholder:text-site-white/45 hover:border-site-white/60 focus:border-site-white focus:outline-none focus:ring-2 focus:ring-site-red/40";
 
 interface FieldShellProps {
   id: string;
@@ -16,9 +16,9 @@ function FieldShell({ id, label, required, children }: FieldShellProps) {
     <div className="flex flex-col">
       <label
         htmlFor={id}
-        className="mb-2 text-sm font-medium text-site-text"
+        className="mb-2 text-sm font-medium text-site-white"
       >
-        {label} {required && <span className="text-site-accent" aria-hidden="true">*</span>}
+        {label} {required && <span className="text-[#d6b678]" aria-hidden="true">*</span>}
       </label>
       {children}
     </div>

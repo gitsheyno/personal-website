@@ -1,4 +1,5 @@
 export interface ContactDetailsContent {
+  intro: string;
   email: string;
   phoneDisplay: string;
   phoneHref: string;

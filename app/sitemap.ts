@@ -6,15 +6,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: siteConfig.url,
-      lastModified: new Date("2026-07-25"),
+      lastModified: new Date("2026-12-23"),
       changeFrequency: "monthly",
       priority: 1,
-      images: [`${siteConfig.url}/og.jpg`],
+      images: [`${siteConfig.url}${siteConfig.socialImage.url}`],
+    },
+    {
+      url: `${siteConfig.url}/about`,
+      changeFrequency: "monthly",
+      priority: 0.8,
     },
     {
       url: `${siteConfig.url}/artifacts`,
       changeFrequency: "monthly",
       priority: 0.8,
+    },
+    {
+      url: `${siteConfig.url}/contact`,
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     ...portfolioData.map((project) => ({
       url: `${siteConfig.url}/artifacts/${project.id}`,
