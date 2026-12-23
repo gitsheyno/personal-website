@@ -42,7 +42,7 @@ export function MobileNavigation({
       )}
 
       <aside
-        className={`mobile-navigation fixed top-16 right-0 z-30 h-[calc(100dvh-4rem)] w-full max-w-sm transform overflow-y-auto border-l border-site-navy/15 bg-site-white text-site-navy transition-all duration-300 motion-reduce:transition-none md:top-20 md:h-[calc(100dvh-5rem)] lg:hidden ${
+        className={`mobile-navigation fixed top-14 right-0 z-30 h-[calc(100dvh-3.5rem)] w-full max-w-sm transform overflow-y-auto border-l border-site-navy/15 bg-site-white text-site-navy transition-all duration-300 motion-reduce:transition-none md:top-16 md:h-[calc(100dvh-4rem)] lg:hidden ${
           isOpen
             ? "translate-x-0 opacity-100"
             : "pointer-events-none translate-x-full opacity-0"

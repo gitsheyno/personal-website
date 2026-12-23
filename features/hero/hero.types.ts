@@ -7,6 +7,9 @@ export interface SocialLinks {
 export interface HeroContent {
   name: string;
   headline: string;
+  summary: string;
+  portrait: string;
+  portraitAlt: string;
   currentRole: string;
   currentCompany: string;
   currentCompanyUrl: string;

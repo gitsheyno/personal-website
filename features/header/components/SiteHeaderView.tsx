@@ -35,7 +35,7 @@ export function SiteHeaderView({
         }`}
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <div className="flex h-16 items-center justify-between md:h-20">
+          <div className="flex h-14 items-center justify-between md:h-16">
             <Link
               href="/#hero"
               className="group flex-shrink-0"
