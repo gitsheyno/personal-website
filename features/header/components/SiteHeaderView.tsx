@@ -37,7 +37,7 @@ export function SiteHeaderView({
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="flex h-16 items-center justify-between md:h-20">
             <Link
-              href="#hero"
+              href="/#hero"
               className="group flex-shrink-0"
               aria-label={`${company.name} — back to top`}
             >

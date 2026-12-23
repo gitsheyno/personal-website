@@ -1,5 +1,4 @@
-import { Boxes, Globe, ShoppingCart } from "lucide-react";
-import type { PortfolioCategory, PortfolioItem } from "./portfolio.types";
+import type { PortfolioItem } from "./portfolio.types";
 
 export const portfolioData: PortfolioItem[] = [
   {
@@ -53,7 +52,7 @@ export const portfolioData: PortfolioItem[] = [
       title: "Digital platform for sustainable print services",
     },
     img: "/druckhaus.webp",
-    technologies: ["Next.js", "React", "TypeScript", "TailwindCSS"],
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     links: {
       demo: "https://www.druckhaus.co/",
     },
@@ -78,7 +77,7 @@ export const portfolioData: PortfolioItem[] = [
       title: "Open-source analytics platform",
     },
     img: "/knime.webp",
-    technologies: ["VueJS", "Nuxt3", "TS", "SCSS"],
+    technologies: ["Vue.js", "Nuxt 3", "TypeScript", "SCSS"],
     links: {
       demo: "https://www.knime.com/downloads",
       source: "https://github.com/orgs/knime/repositories",
@@ -92,7 +91,7 @@ export const portfolioData: PortfolioItem[] = [
       title: "Light, guilt-free recipes",
     },
     img: "/low-carb.webp",
-    technologies: ["React", "NodeJS", "TailwindCSS", "SQLITE"],
+    technologies: ["React", "Node.js", "Tailwind CSS", "SQLite"],
     links: {
       demo: "https://low-carb-diet-tan.vercel.app/",
       source: "https://github.com/gitsheyno/low-carb-diet",
@@ -122,24 +121,17 @@ export const portfolioData: PortfolioItem[] = [
     category: "package",
   },
   {
-    id: "FitMentor-AI",
+    id: "fitmentor-ai",
     description: {
       name: "FitMentor AI",
       title: "AI assistance as a Fitness Coach",
     },
     img: "/gym.webp",
-    technologies: ["NextJS", "PostgreSQL", "Typescript", "TailwindCSS"],
+    technologies: ["Next.js", "PostgreSQL", "TypeScript", "Tailwind CSS"],
     links: {
       demo: "https://coach-ai-khaki.vercel.app/",
       source: "https://github.com/gitsheyno/coach-ai",
     },
     category: "web-app",
   },
-];
-
-export const portfolioCategories: PortfolioCategory[] = [
-  { id: "all", label: "All Projects", icon: Globe },
-  { id: "web-app", label: "Web Apps", icon: Globe },
-  { id: "e-commerce", label: "Online Shops", icon: ShoppingCart },
-  { id: "package", label: "Packages", icon: Boxes },
 ];

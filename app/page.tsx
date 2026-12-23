@@ -3,9 +3,9 @@ import {
   ContactSection,
   ExperienceSection,
   HeroSection,
-  PortfolioSection,
   SkillsSection,
 } from "@/features";
+import { PortfolioPreview } from "@/features/portfolio";
 
 export default function HomePage() {
   return (
@@ -15,7 +15,7 @@ export default function HomePage() {
         <HeroSection />
         <ExperienceSection />
         <SkillsSection />
-        <PortfolioSection />
+        <PortfolioPreview />
         <ContactSection />
       </main>
     </>

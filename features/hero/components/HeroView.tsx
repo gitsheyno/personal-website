@@ -68,7 +68,7 @@ export function HeroView({ content }: HeroViewProps) {
 
           <div className="mt-10 flex flex-wrap gap-3">
             <Link
-              href="#works"
+              href="/artifacts"
               className="group inline-flex min-h-12 items-center justify-center gap-2 bg-site-red px-6 text-sm font-bold text-site-white transition-colors hover:bg-site-white hover:text-site-navy"
             >
               See the work

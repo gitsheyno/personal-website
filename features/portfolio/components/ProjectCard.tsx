@@ -1,4 +1,4 @@
-import { ExternalLink, Github } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { PortfolioItem } from "../portfolio.types";
@@ -9,88 +9,54 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <article className="group h-full">
-      <div className="site-panel relative flex h-full flex-col overflow-hidden transition-colors duration-300 hover:border-white/40">
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-900">
-          <Image
-            src={project.img}
-            alt={project.imageAlt ?? project.description.name}
-            fill
-            className="object-cover opacity-90 transition-all duration-500 group-hover:scale-[1.025] group-hover:opacity-100 motion-reduce:transition-none"
-            sizes="(max-width: 768px) calc(100vw - 2.5rem), 560px"
-            quality={80}
-          />
-          <div className="absolute inset-0 ring-1 ring-inset ring-white/5" />
-        </div>
-
-        <div className="flex flex-1 flex-col p-5 sm:p-6">
-          <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <h3 className="text-xl font-semibold tracking-[-0.025em] text-site-text">
-                {project.description.name}
-              </h3>
-              <p className="mt-1 text-sm leading-6 text-site-muted">
-                {project.description.title}
-              </p>
-            </div>
-            <span className="mt-1 text-xs tracking-[0.08em] text-site-subtle uppercase">
-              {project.category.replace("-", " ")}
-            </span>
-          </div>
-
-          <div className="mb-6 flex flex-wrap gap-x-3 gap-y-2">
-            {project.technologies.slice(0, 3).map((technology) => (
-              <span
-                key={technology}
-                className="text-xs font-medium text-site-subtle"
-              >
-                {technology}
-              </span>
-            ))}
-            {project.technologies.length > 3 && (
-              <span className="text-xs text-site-subtle">
-                +{project.technologies.length - 3}
-              </span>
-            )}
-          </div>
-
-          <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 border-t border-white/15 pt-4">
-            {project.links.demo && (
-              <Link
-                href={project.links.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center text-xs font-semibold tracking-wide text-site-text uppercase transition-colors hover:text-site-accent"
-              >
-                Live project
-                <ExternalLink className="ml-1.5 h-3 w-3" />
-                <span className="sr-only"> of {project.description.name}</span>
-              </Link>
-            )}
-            {!project.links.demo && !project.links.source && (
-              <span className="inline-flex min-h-11 items-center text-xs font-semibold tracking-wide text-site-subtle uppercase">
-                Preview unavailable
-              </span>
-            )}
-            {project.links.source ? (
-              <Link
-                href={project.links.source}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center text-xs font-semibold tracking-wide text-site-text uppercase transition-colors hover:text-site-text"
-              >
-                Source
-                <Github className="ml-1.5 h-3 w-3" />
-                <span className="sr-only"> for {project.description.name}</span>
-              </Link>
-            ) : (
-              <span className="inline-flex min-h-11 items-center text-xs font-semibold tracking-wide text-site-subtle uppercase">
-                Source private
-              </span>
-            )}
-          </div>
-        </div>
+    <article className="grid gap-6 border-b border-site-white/20 py-8 md:grid-cols-[minmax(0,1fr)_15rem] md:items-center md:gap-10">
+      <div>
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-site-white/60">
+          {project.category.replace("-", " ")}
+        </p>
+        <h2 className="mt-3 text-2xl font-semibold tracking-[-0.035em] text-site-white sm:text-3xl">
+          <Link
+            href={`/artifacts/${project.id}`}
+            className="transition-colors hover:text-site-white/70"
+          >
+            {project.description.name}
+          </Link>
+        </h2>
+        <p className="mt-3 max-w-2xl text-base leading-7 text-site-white/75">
+          {project.description.title}
+        </p>
+        <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
+          {project.technologies.map((technology) => (
+            <li
+              key={technology}
+              className="border border-site-white/25 px-2.5 py-1 text-xs text-site-white/75"
+            >
+              {technology}
+            </li>
+          ))}
+        </ul>
+        <Link
+          href={`/artifacts/${project.id}`}
+          className="mt-6 inline-flex min-h-11 items-center gap-1 text-sm font-bold text-site-white underline decoration-site-red underline-offset-4 transition-colors hover:text-site-white/70"
+        >
+          View artifact <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          <span className="sr-only">: {project.description.name}</span>
+        </Link>
       </div>
+      <Link
+        href={`/artifacts/${project.id}`}
+        aria-label={`View ${project.description.name} artifact`}
+        className="relative block aspect-[16/10] overflow-hidden border border-site-white/20 bg-site-navy"
+      >
+        <Image
+          src={project.img}
+          alt={project.imageAlt ?? `${project.description.name} project preview`}
+          fill
+          sizes="(max-width: 768px) calc(100vw - 2.5rem), 240px"
+          quality={80}
+          className="object-cover transition-transform duration-300 hover:scale-[1.025] motion-reduce:transition-none"
+        />
+      </Link>
     </article>
   );
 }

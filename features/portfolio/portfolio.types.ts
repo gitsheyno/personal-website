@@ -1,11 +1,7 @@
-import type { LucideIcon } from "lucide-react";
-
 export type ProjectCategory =
   | "web-app"
   | "e-commerce"
-  | "package"
-  | "service";
-export type ProjectFilter = "all" | ProjectCategory;
+  | "package";
 
 export interface PortfolioItem {
   id: string;
@@ -21,10 +17,4 @@ export interface PortfolioItem {
     source?: string;
   };
   category: ProjectCategory;
-}
-
-export interface PortfolioCategory {
-  id: ProjectFilter;
-  label: string;
-  icon: LucideIcon;
 }
