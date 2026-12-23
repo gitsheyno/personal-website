@@ -30,10 +30,8 @@ export function SiteHeaderView({
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-          isScrolled
-            ? "border-b border-white/10 bg-[rgb(var(--site-background-rgb)/0.94)] backdrop-blur-xl"
-            : "bg-transparent"
+        className={`fixed inset-x-0 top-0 z-40 bg-site-white text-site-navy transition-all duration-300 ${
+          isScrolled ? "border-b border-site-navy/10 shadow-sm" : ""
         }`}
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
@@ -41,9 +39,9 @@ export function SiteHeaderView({
             <Link
               href="#hero"
               className="group flex-shrink-0"
-              aria-label={`${company.brandName} — back to top`}
+              aria-label={`${company.name} — back to top`}
             >
-              <BrandLogo name={company.brandName} />
+              <BrandLogo name={company.name} />
             </Link>
 
             <DesktopNavigation items={items} />
@@ -52,16 +50,16 @@ export function SiteHeaderView({
               <div className="hidden items-center space-x-3 lg:flex">
                 <a
                   href={phoneHref}
-                  className="inline-flex min-h-11 items-center text-sm font-medium text-site-muted transition-colors hover:text-site-text"
+                  className="inline-flex min-h-11 items-center text-sm font-medium text-site-navy transition-colors hover:text-site-red"
                 >
                   {phoneDisplay}
                 </a>
-                <div className="h-5 w-px bg-white/15" />
+                <div className="h-5 w-px bg-site-navy/15" />
                 <Button
                   asChild
                   size="sm"
                   variant="ghost"
-                  className="group h-11 w-11 rounded-none p-2 text-site-text hover:bg-white/5 hover:text-site-text"
+                  className="group h-11 w-11 rounded-none p-2 text-site-navy hover:bg-site-navy/5 hover:text-site-red"
                 >
                   <a href={phoneHref} aria-label={`Call ${phoneDisplay}`}>
                     <Phone className="h-5 w-5 transition-transform group-hover:rotate-12" />
@@ -72,7 +70,7 @@ export function SiteHeaderView({
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-11 w-11 rounded-none text-site-text hover:bg-white/5 lg:hidden"
+                className="h-11 w-11 rounded-none text-site-navy hover:bg-site-navy/5 hover:text-site-red lg:hidden"
                 onClick={onToggleMobileMenu}
                 aria-expanded={isMobileMenuOpen}
                 aria-label={

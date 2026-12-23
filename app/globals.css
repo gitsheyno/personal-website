@@ -14,6 +14,9 @@ html {
 
 @layer base {
   :root {
+    --site-navy-rgb: 11 27 56;
+    --site-red-rgb: 198 38 62;
+    --site-white-rgb: 255 255 255;
     --site-background: #12110f;
     --site-background-rgb: 18 17 15;
     --site-surface: #1d1b18;
@@ -87,6 +90,15 @@ html {
   :focus-visible {
     outline: 2px solid var(--site-accent);
     outline-offset: 3px;
+  }
+
+  header :focus-visible,
+  .mobile-navigation :focus-visible {
+    outline-color: rgb(var(--site-red-rgb)) !important;
+  }
+
+  #hero :focus-visible {
+    outline-color: rgb(var(--site-white-rgb));
   }
 
   ::selection {

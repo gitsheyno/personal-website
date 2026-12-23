@@ -12,7 +12,7 @@ export function DesktopNavigation({ items }: DesktopNavigationProps) {
         <li key={item.href}>
           <Link
             href={item.href}
-            className="inline-flex min-h-11 items-center px-1 text-xs font-semibold tracking-[0.06em] text-site-muted uppercase transition-colors hover:text-site-text"
+            className="inline-flex min-h-11 items-center px-1 text-sm font-semibold tracking-[0.01em] text-site-navy transition-colors hover:text-site-red"
           >
             {item.label}
           </Link>

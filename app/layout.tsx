@@ -5,9 +5,9 @@ import { SiteBackground } from "@/components/layout/SiteBackground";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { siteConfig } from "@/config/site";
 
-const dmSans = localFont({
-  src: "./fonts/dm-sans-latin.woff2",
-  weight: "400 700",
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
   display: "swap",
 });
 
@@ -70,7 +70,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={dmSans.className}>
+    <html lang="en" className={inter.className}>
       <body className="min-h-screen bg-site-background text-site-text antialiased">
         <SiteBackground />
         {children}

@@ -17,6 +17,9 @@ const config = {
   		},
   		colors: {
 			site: {
+				navy: 'rgb(var(--site-navy-rgb) / <alpha-value>)',
+				red: 'rgb(var(--site-red-rgb) / <alpha-value>)',
+				white: 'rgb(var(--site-white-rgb) / <alpha-value>)',
 				background: 'var(--site-background)',
 				surface: 'var(--site-surface)',
 				text: 'var(--site-text)',

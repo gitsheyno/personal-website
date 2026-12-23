@@ -42,7 +42,7 @@ export function MobileNavigation({
       )}
 
       <aside
-        className={`fixed top-16 right-0 z-30 h-[calc(100dvh-4rem)] w-full max-w-sm transform overflow-y-auto border-l border-white/20 bg-site-surface transition-all duration-300 motion-reduce:transition-none md:top-20 md:h-[calc(100dvh-5rem)] lg:hidden ${
+        className={`mobile-navigation fixed top-16 right-0 z-30 h-[calc(100dvh-4rem)] w-full max-w-sm transform overflow-y-auto border-l border-site-navy/15 bg-site-white text-site-navy transition-all duration-300 motion-reduce:transition-none md:top-20 md:h-[calc(100dvh-5rem)] lg:hidden ${
           isOpen
             ? "translate-x-0 opacity-100"
             : "pointer-events-none translate-x-full opacity-0"
@@ -52,7 +52,7 @@ export function MobileNavigation({
       >
         <div className="space-y-6 p-6">
           <nav className="space-y-3" aria-label="Mobile navigation">
-            <p className="text-xs font-semibold tracking-[0.12em] text-site-muted uppercase">
+            <p className="text-xs font-semibold tracking-[0.12em] text-site-navy/70 uppercase">
               Navigation
             </p>
             {items.map((item) => (
@@ -60,22 +60,22 @@ export function MobileNavigation({
                 key={item.href}
                 href={item.href}
                 onClick={onClose}
-                className="block border-b border-white/10 py-3 text-lg font-medium text-site-text transition-colors hover:text-site-accent"
+                className="block border-b border-site-navy/15 py-3 text-lg font-medium text-site-navy transition-colors hover:text-site-red"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <div className="border-t border-white/10 pt-6">
-            <p className="mb-4 text-xs font-semibold tracking-[0.12em] text-site-muted uppercase">
+          <div className="border-t border-site-navy/15 pt-6">
+            <p className="mb-4 text-xs font-semibold tracking-[0.12em] text-site-navy/70 uppercase">
               Connect
             </p>
             <div className="space-y-3">
               <Button
                 asChild
                 variant="outline"
-                className="w-full justify-start rounded-none border-white/15 bg-transparent text-site-text hover:border-white/30 hover:bg-white/5"
+                className="w-full justify-start rounded-none border-site-navy/25 bg-transparent text-site-navy hover:border-site-navy/50 hover:bg-site-navy/5"
               >
                 <a href={phoneHref} className="group">
                   <Phone className="mr-3 h-5 w-5 transition-transform group-hover:rotate-12" />
@@ -108,13 +108,13 @@ export function MobileNavigation({
             </div>
           </div>
 
-          <div className="border-t border-white/10 pt-6">
-            <p className="mb-4 text-xs font-semibold tracking-[0.12em] text-site-muted uppercase">
+          <div className="border-t border-site-navy/15 pt-6">
+            <p className="mb-4 text-xs font-semibold tracking-[0.12em] text-site-navy/70 uppercase">
               Company
             </p>
             <Button
               asChild
-              className="w-full rounded-none bg-site-accent text-site-background transition-colors hover:bg-white"
+              className="w-full rounded-none bg-site-red text-site-white transition-colors hover:bg-site-navy hover:text-site-white"
             >
               <a
                 href={company.currentCompanyUrl}
@@ -147,7 +147,7 @@ function SocialButton({
       asChild
       variant="outline"
       size="icon"
-      className="min-h-11 flex-1 rounded-none border-white/35 bg-transparent text-site-text hover:border-white/60 hover:bg-white/5 hover:text-site-text"
+      className="min-h-11 flex-1 rounded-none border-site-navy/25 bg-transparent text-site-navy hover:border-site-navy/50 hover:bg-site-navy/5 hover:text-site-navy"
     >
       <a
         href={href}

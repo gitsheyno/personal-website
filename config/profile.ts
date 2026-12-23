@@ -1,6 +1,5 @@
 export const profile = {
   name: "Shayan Heidary",
-  brandName: "Sheyno",
   email: "hdrydeveloper@gmail.com",
   phoneDisplay: "+49 176 217 01815",
   phoneHref: "tel:+4917621701815",
