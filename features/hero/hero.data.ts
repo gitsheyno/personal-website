@@ -2,13 +2,13 @@ import type { HeroContent } from "./hero.types";
 import { profile } from "@/config/profile";
 
 export const heroContent: HeroContent = {
-  greeting: "Welcome to my portfolio",
   name: profile.name,
-  roles: ["Frontend Engineer", "FullStack Developer", "Problem Solver"],
-  description:
-    "A seasoned developer with expertise in both frontend and backend technologies. I craft responsive, user-centered digital experiences with clean, efficient code.",
-  yearsExperience: "4",
+  headline: "I build production systems.",
+  currentRole: "Software Engineer",
   currentCompany: profile.currentCompany,
   currentCompanyUrl: profile.currentCompanyUrl,
+  roles: ["Software Engineer", "Full-Stack Engineer", "Frontend Engineer", "AI Engineer"],
+  location: "Bochum, North Rhine-Westphalia, Germany",
+  workModes: "On-site and remote",
   socialLinks: profile.socialLinks,
 };

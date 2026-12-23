@@ -1,16 +1,17 @@
 export interface SocialLinks {
-  github?: string;
-  linkedin?: string;
-  email?: string;
+  github: string;
+  linkedin: string;
+  email: string;
 }
 
 export interface HeroContent {
-  greeting: string;
   name: string;
-  roles: string[];
-  description: string;
-  yearsExperience: string;
+  headline: string;
+  currentRole: string;
   currentCompany: string;
   currentCompanyUrl: string;
+  roles: string[];
+  location: string;
+  workModes: string;
   socialLinks: SocialLinks;
 }
