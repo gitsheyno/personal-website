@@ -31,7 +31,7 @@ export default function ArtifactsPage() {
   return (
     <>
       <SiteHeader />
-      <main className="min-h-svh bg-site-navy">
+      <main className="min-h-svh bg-site-white">
         <PortfolioSection />
       </main>
     </>

@@ -23,6 +23,7 @@ export const aboutContent = {
   intro: [
     `I’m ${profile.name}, a software engineer based in ${profile.location}. I currently work at ${profile.currentCompany}, building software for digital print services.`,
     "Since 2020, I’ve worked across e-commerce, logistics, analytics, and open-source tooling. My work spans customer-facing products, internal operations tools, and reusable components that help teams ship consistently.",
+    "I use AI agents to handle repetitive work and improve delivery. I make the architecture and implementation decisions, review every change, and write or refine code myself when needed. I take responsibility for everything I ship and keep learning how to work with agents more effectively.",
   ],
   experience: experiences.map((experience) => ({
     ...experience,

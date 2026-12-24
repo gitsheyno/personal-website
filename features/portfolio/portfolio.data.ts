@@ -5,23 +5,60 @@ export const portfolioData: PortfolioItem[] = [
     id: "plothaus",
     description: {
       name: "Plothaus",
-      title: "Online shop for CAD plans and large-format plots",
+      title: "An online ordering platform for large-format printing",
     },
     img: "/plothaus.webp",
     technologies: [
       "React",
       "TypeScript",
-      "Node.js",
-      "Express.js",
-      "CI/CD",
-      "Nginx",
+      "Vite",
+      "Redux Toolkit",
+      "React Router",
+      "i18next",
+      "SCSS Modules",
       "Docker",
-      "MongoDB",
+      "Nginx",
     ],
     links: {
       demo: "https://www.plothaus.de/",
     },
     category: "e-commerce",
+    caseStudy: {
+      introduction:
+        "Plothaus helps customers turn technical drawings, construction plans, presentation graphics, and posters into print orders. Customers can upload files, review detected print information, choose production options, and arrange delivery or collection. The product brings those steps into one online workflow.",
+      role: "Software Engineer, working as part of the Druckhaus development team",
+      sections: [
+        {
+          id: "problem",
+          title: "The problem",
+          paragraphs: [
+            "A large-format print order involves more than uploading a document. Customers need to check each file’s format and print settings, select the right options, understand the order before paying, and choose how to receive it. Plothaus gives them a guided way to complete those decisions online.",
+          ],
+        },
+        {
+          id: "platform",
+          title: "What the platform does",
+          paragraphs: [
+            "The customer workflow covers file upload and review, print option selection, checkout, and order tracking. Registered customers can also manage their profile, addresses, and previous orders. Plothaus’s public site describes the core journey as upload, check, choose options, and select delivery or collection.",
+          ],
+        },
+        {
+          id: "architecture",
+          title: "Frontend architecture",
+          paragraphs: [
+            "Plothaus has a React and TypeScript frontend connected to separate backend services through an API. Pages and routes organize the customer journey; Redux Toolkit holds shared order, file, user, and interface state. A service layer handles operations such as file uploads, orders, payments, and account data.",
+            "The ordering workspace brings file handling and print options together before checkout. The frontend also supports guest drafts stored in the browser. Public pages are prerendered during the Vite build, while the interactive ordering flow runs in the browser. The production frontend is served through Nginx.",
+          ],
+        },
+        {
+          id: "contributions",
+          title: "What I built",
+          paragraphs: [
+            "I’m documenting my specific contributions, the decisions behind them, and the results here.",
+          ],
+        },
+      ],
+    },
   },
   {
     id: "posterhaus",

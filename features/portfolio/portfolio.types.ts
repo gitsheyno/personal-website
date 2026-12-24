@@ -3,6 +3,16 @@ export type ProjectCategory =
   | "e-commerce"
   | "package";
 
+export interface ArtifactCaseStudy {
+  introduction: string;
+  role: string;
+  sections: {
+    id: string;
+    title: string;
+    paragraphs: string[];
+  }[];
+}
+
 export interface PortfolioItem {
   id: string;
   img: string;
@@ -18,4 +28,5 @@ export interface PortfolioItem {
     source?: string;
   };
   category: ProjectCategory;
+  caseStudy?: ArtifactCaseStudy;
 }

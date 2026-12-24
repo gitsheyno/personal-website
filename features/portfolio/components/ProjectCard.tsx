@@ -7,14 +7,19 @@ import type { PortfolioItem } from "../portfolio.types";
 interface ProjectCardProps {
   project: PortfolioItem;
   theme?: "dark" | "light";
+  showImage?: boolean;
+  number?: string;
 }
 
-export function ProjectCard({ project, theme = "dark" }: ProjectCardProps) {
+export function ProjectCard({ project, theme = "dark", showImage = true, number }: ProjectCardProps) {
   const light = theme === "light";
 
   return (
-    <article className={cn("grid gap-6 border-b py-8 md:grid-cols-[minmax(0,1fr)_15rem] md:items-center md:gap-10", light ? "border-site-navy/20" : "border-site-white/20")}>
+    <article className={cn("grid gap-6 border-b py-8", showImage && "md:grid-cols-[minmax(0,1fr)_15rem] md:items-center md:gap-10", light ? "border-site-navy/20" : "border-site-white/20")}>
       <div>
+        {number && (
+          <p className="mb-3 text-sm font-bold tabular-nums text-site-red" aria-hidden="true">{number}</p>
+        )}
         <p className={cn("text-xs font-bold uppercase tracking-[0.16em]", light ? "text-zinc-600" : "text-site-white/60")}>
           {project.category.replace("-", " ")}
         </p>
@@ -47,20 +52,22 @@ export function ProjectCard({ project, theme = "dark" }: ProjectCardProps) {
           <span className="sr-only">: {project.description.name}</span>
         </Link>
       </div>
-      <Link
-        href={`/artifacts/${project.id}`}
-        aria-label={`View ${project.description.name} artifact`}
-        className={cn("relative block aspect-[16/10] overflow-hidden border bg-site-navy", light ? "border-site-navy/20" : "border-site-white/20")}
-      >
-        <Image
-          src={project.img}
-          alt={project.imageAlt ?? `${project.description.name} project preview`}
-          fill
-          sizes="(max-width: 768px) calc(100vw - 2.5rem), 240px"
-          quality={80}
-          className={cn(project.imageFit === "contain" ? "object-contain" : "object-cover", "transition-transform duration-300 hover:scale-[1.025] motion-reduce:transition-none")}
-        />
-      </Link>
+      {showImage && (
+        <Link
+          href={`/artifacts/${project.id}`}
+          aria-label={`View ${project.description.name} artifact`}
+          className={cn("relative block aspect-[16/10] overflow-hidden border bg-site-navy", light ? "border-site-navy/20" : "border-site-white/20")}
+        >
+          <Image
+            src={project.img}
+            alt={project.imageAlt ?? `${project.description.name} project preview`}
+            fill
+            sizes="(max-width: 768px) calc(100vw - 2.5rem), 240px"
+            quality={80}
+            className={cn(project.imageFit === "contain" ? "object-contain" : "object-cover", "transition-transform duration-300 hover:scale-[1.025] motion-reduce:transition-none")}
+          />
+        </Link>
+      )}
     </article>
   );
 }
