@@ -36,6 +36,11 @@ export function MermaidDiagram({ source }: MermaidDiagramProps) {
           config: {
             securityLevel: "strict",
             theme: "base",
+            flowchart: {
+              padding: 20,
+              wrappingWidth: 140,
+              minNodeWidth: 170,
+            },
             themeVariables: {
               primaryColor: "#edf2fb",
               primaryTextColor: "#0b1b38",
@@ -43,7 +48,7 @@ export function MermaidDiagram({ source }: MermaidDiagramProps) {
               lineColor: "#6b7f9f",
               secondaryColor: "#ffffff",
               secondaryTextColor: "#0b1b38",
-              fontFamily: "inherit",
+              fontFamily: "Arial, sans-serif",
             },
           },
         });

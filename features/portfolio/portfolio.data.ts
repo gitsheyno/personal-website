@@ -25,21 +25,21 @@ export const portfolioData: PortfolioItem[] = [
     category: "e-commerce",
     caseStudy: {
       introduction:
-        "Plothaus helps customers turn technical drawings, construction plans, presentation graphics, and posters into print orders. Customers can upload files, review detected print information, choose production options, and arrange delivery or collection. The product brings those steps into one online workflow.",
+        "Plothaus is designed for printing large architectural plans with precision. Upload your files, choose the print configuration, pay online or by invoice, and have the finished plans delivered.",
       role: "Software Engineer, working as part of the Druckhaus development team",
       sections: [
         {
           id: "problem",
           title: "The problem",
           paragraphs: [
-            "A large-format print order involves more than uploading a document. Customers need to check each file’s format and print settings, select the right options, understand the order before paying, and choose how to receive it. Plothaus gives them a guided way to complete those decisions online.",
+            "Printing large architectural plans should be as straightforward as preparing them. Plothaus gives architects and planning teams one clear path: upload the plan, choose the right print configuration, pay online or by invoice, and get the finished prints delivered.",
           ],
         },
         {
           id: "platform",
           title: "What the platform does",
           paragraphs: [
-            "The customer workflow covers file upload and review, print option selection, checkout, and order tracking. Registered customers can also manage their profile, addresses, and previous orders. Plothaus’s public site describes the core journey as upload, check, choose options, and select delivery or collection.",
+            "Customers upload and review their plans, choose print options, review the order, and select online or invoice payment. They can then track the order through delivery. Registered customers can also manage their profile, addresses, and previous orders.",
           ],
         },
         {
@@ -47,7 +47,7 @@ export const portfolioData: PortfolioItem[] = [
           title: "Architecture",
           diagram: "plothaus-architecture",
           paragraphs: [
-            "Plothaus is the customer-facing print ordering app. The order flow runs from catalog and file upload through checkout and invoice, while the API, Management Panel, payment provider, and email service handle their respective parts of the process.",
+            "Plothaus follows an MVC-like architecture. React pages and components act as the views, Redux slices in src/store hold application state as the model, and services coordinate user actions, API requests, and state updates like controllers. The code is organized mainly by technical role in folders such as pages, components, services, api_calls, and store.",
             "React, TypeScript, Redux Toolkit, Vite, and i18next power the app. Guest files persist in browser storage; authenticated changes use API responses to refresh the order and pricing shown in Redux.",
           ],
           handoffs: [
@@ -88,15 +88,29 @@ export const portfolioData: PortfolioItem[] = [
     category: "e-commerce",
     caseStudy: {
       introduction:
-        "Posterhaus is a customer-facing print app for designers and people making posters from their own artwork, photos, and illustrations.",
+        "Posterhaus is an online poster-ordering app for designers and anyone turning their own artwork, photos, or illustrations into printed posters.",
       role: "Software Engineer, working as part of the Druckhaus development team",
       sections: [
+        {
+          id: "problem",
+          title: "The problem",
+          paragraphs: [
+            "A poster design deserves a print that looks as considered as the artwork itself. Posterhaus gives designers and creators a simple path from idea to finished poster: upload the design, choose the print configuration, pay online or by invoice, and have the posters delivered.",
+          ],
+        },
+        {
+          id: "platform",
+          title: "What the platform does",
+          paragraphs: [
+            "Customers upload their artwork, review the file, choose poster options, and check the price before choosing online or invoice payment. Guests can start with a browser draft and transfer their files after signing in. The order detail shows the latest status through delivery and, when available, an invoice preview or download.",
+          ],
+        },
         {
           id: "architecture",
           title: "Architecture",
           paragraphs: [
-            "Posterhaus follows a poster order from artwork upload through checkout and delivery tracking. The React app relies on the shared backend for order data, Mollie for payment, and the Management Panel for production and fulfillment updates.",
-            "React, TypeScript, Redux Toolkit, Vite, and i18next power the app. Guest draft metadata uses localStorage and file binaries use IndexedDB. Authenticated order changes use API responses to refresh the order and pricing in Redux. Checkout currently offers online payment; invoice PDF viewing is a later order-detail feature.",
+            "Posterhaus is a hybrid feature based React architecture. Redux Toolkit holds shared state in feature slices for files, orders, products, and checkout. Pages and reusable components handle the UI, while services coordinate business workflows and api_calls handles backend requests. Authentication uses React Context; local UI state stays in components. React Router connects the pages, and public pages are prerendered for SEO.",
+            "React, TypeScript, Redux Toolkit, Vite, and i18next power the app. Guest draft metadata uses localStorage and file binaries use IndexedDB. Authenticated order changes use API responses to refresh the order and pricing in Redux. Checkout offers online or invoice payment; invoice PDF viewing is a later order-detail feature.",
           ],
           diagram: "posterhaus-architecture",
           handoffs: [
