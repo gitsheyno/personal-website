@@ -29,6 +29,13 @@ export const portfolioData: PortfolioItem[] = [
       role: "Software Engineer, working as part of the Druckhaus development team",
       sections: [
         {
+          id: "context",
+          title: "Two shops, one order system",
+          paragraphs: [
+            "Plothaus is the customer-facing shop for large architectural plans. It guides customers through file preparation and print choices, while the shared Service API owns account orders, product rules, pricing, and checkout state. The same backend also serves Posterhaus and the Management Panel.",
+          ],
+        },
+        {
           id: "problem",
           title: "The problem",
           paragraphs: [
@@ -48,7 +55,8 @@ export const portfolioData: PortfolioItem[] = [
           diagram: "plothaus-architecture",
           paragraphs: [
             "Plothaus follows an MVC-like architecture. React pages and components act as the views, Redux slices in src/store hold application state as the model, and services coordinate user actions, API requests, and state updates like controllers. The code is organized mainly by technical role in folders such as pages, components, services, api_calls, and store.",
-            "React, TypeScript, Redux Toolkit, Vite, and i18next power the app. Guest files persist in browser storage; authenticated changes use API responses to refresh the order and pricing shown in Redux.",
+            "The service layer runs workflows such as opening an order, transferring guest files, and saving print changes. For backend operations it calls the integration layer in api_calls, which makes the HTTP requests. Services then dispatch the returned order and files into Redux; components read that shared state to render the latest configuration and price. Guest workflows also use browser storage through the services.",
+            "React, TypeScript, Redux Toolkit, Vite, and i18next power the app.",
           ],
           handoffs: [
             { system: "Backend API", responsibility: "Product data, account and order persistence, final checkout validation, invoice payment approval checks, order status, and invoice payloads." },
@@ -67,10 +75,41 @@ export const portfolioData: PortfolioItem[] = [
           ],
         },
         {
-          id: "contributions",
-          title: "What I built",
+          id: "print-configuration",
+          title: "Preparing plans for print",
           paragraphs: [
-            "I’m documenting my specific contributions, the decisions behind them, and the results here.",
+            "The workspace analyzes uploaded files and presents choices such as paper, size, color, folding, lamination, and copies. Product configuration supplies the available options and defaults. A constraint engine evaluates combinations in the browser so customers can correct incompatible selections while configuring their plans.",
+            "For signed-in customers, file and option changes go through the API. The returned order refreshes Redux state, including the current price, so the review and checkout screens reflect the saved configuration.",
+          ],
+        },
+        {
+          id: "guest-to-account",
+          title: "Keeping a guest draft through sign-in",
+          paragraphs: [
+            "Guests can prepare plans before creating an account: draft metadata is stored in localStorage and file binaries in IndexedDB. After sign-in, the app creates or reuses an editable account order and transfers the guest files using stable identities.",
+            "The transfer flow handles interrupted attempts and existing order files. When names or destinations conflict, it asks for a decision instead of silently replacing files. The browser draft is cleared only after the saved order can be reconciled.",
+          ],
+        },
+        {
+          id: "checkout-flow",
+          title: "Checkout and the final order state",
+          paragraphs: [
+            "Checkout is a protected flow. Plothaus confirms the order details with the API, then offers online payment, pay by invoice for eligible accounts, or a special order for manual review. The backend validates and records the chosen path; Mollie hosts online payment.",
+            "After the customer returns from payment, the result page fetches the latest order from the API. It uses that persisted state rather than treating a return URL as proof that payment succeeded.",
+          ],
+        },
+        {
+          id: "invoice-viewing",
+          title: "Invoice preview and download",
+          paragraphs: [
+            "When an invoice is available, Plothaus requests its payload from the API and renders the PDF in the browser. Preview reads the existing issue; downloading first calls the API to record an audited reprint before generating the file.",
+          ],
+        },
+        {
+          id: "result",
+          title: "Result",
+          paragraphs: [
+            "Plothaus connects plan analysis, print configuration, a recoverable guest draft, and three checkout paths to the same saved order. Customers can begin configuring before sign-in and continue with the order and price maintained by the shared backend.",
           ],
         },
       ],
@@ -100,6 +139,13 @@ export const portfolioData: PortfolioItem[] = [
       role: "Software Engineer, working as part of the Druckhaus development team",
       sections: [
         {
+          id: "context",
+          title: "A poster shop on the shared platform",
+          paragraphs: [
+            "Posterhaus is the customer-facing shop for artwork, photos, and illustrations printed as posters. Its interface is designed around the visual design workflow, while the shared Service API supplies product rules, saved orders, pricing, and payment state. The backend also supports Plothaus and the Management Panel.",
+          ],
+        },
+        {
           id: "problem",
           title: "The problem",
           paragraphs: [
@@ -118,7 +164,8 @@ export const portfolioData: PortfolioItem[] = [
           title: "Architecture",
           paragraphs: [
             "Posterhaus is a hybrid feature based React architecture. Redux Toolkit holds shared state in feature slices for files, orders, products, and checkout. Pages and reusable components handle the UI, while services coordinate business workflows and api_calls handles backend requests. Authentication uses React Context; local UI state stays in components. React Router connects the pages, and public pages are prerendered for SEO.",
-            "React, TypeScript, Redux Toolkit, Vite, and i18next power the app. Guest draft metadata uses localStorage and file binaries use IndexedDB. Authenticated order changes use API responses to refresh the order and pricing in Redux. Checkout currently offers online payment; invoice PDF viewing is a later order-detail feature.",
+            "Components start actions through the service layer, which coordinates upload, guest transfer, and order workflows. The integration layer in api_calls sends backend requests and returns their results to those services. Services update the relevant Redux slices with the saved order and files, and components read that state to show the current configuration and price. Guest drafts take the browser storage path through the same workflow layer.",
+            "React, TypeScript, Redux Toolkit, Vite, and i18next power the app. Guest draft metadata uses localStorage and file binaries use IndexedDB. Checkout currently offers online payment; invoice PDF viewing is a later order-detail feature.",
           ],
           diagram: "posterhaus-architecture",
           handoffs: [
@@ -135,6 +182,50 @@ export const portfolioData: PortfolioItem[] = [
           paragraphs: [
             "Service API issues a shop-bound JWT in an HttpOnly cookie after login. Posterhaus sends that cookie with API requests; React Context holds the current user and authentication status, rather than the token itself. On startup, the app asks the API for the current user and refreshes that state after login or logout.",
             "Route guards require authentication and account activation for profile, order, and checkout pages. The poster workspace remains available for anonymous guests. A separate permission guard limits the admin page. An unauthorized API response clears the current session in the UI, while a permission denial leaves the session intact; the backend enforces access to the data and actions.",
+          ],
+        },
+        {
+          id: "file-preparation",
+          title: "Analyzing artwork before upload",
+          paragraphs: [
+            "The upload workflow analyzes artwork in the browser and prepares the file information needed for poster configuration. Customers can cancel an individual file while it is queued or being analyzed. Once that file enters saving, the operation moves to server persistence and cancellation is closed.",
+            "The app loads product options and limitations from the API, then applies defaults and presents valid print choices in the workspace. Signed-in changes refresh the order and price from the API response.",
+          ],
+        },
+        {
+          id: "guest-to-account",
+          title: "Moving a guest design into an order",
+          paragraphs: [
+            "Guests can keep draft metadata in localStorage and artwork binaries in IndexedDB. On sign-in, the transfer uses stable file identities and checks for conflicts with the existing account order rather than replacing files without a decision.",
+            "The transfer verifies the saved files and their configurations against the backend order before removing local draft data. This keeps an interrupted or partly completed transfer recoverable.",
+          ],
+        },
+        {
+          id: "order-state",
+          title: "Keeping the workspace in sync",
+          paragraphs: [
+            "Posterhaus serializes authenticated file changes and refreshes its Redux order and file state from API responses. Its services also track the active workspace session so a late response from an earlier session cannot overwrite the order currently on screen.",
+          ],
+        },
+        {
+          id: "checkout-flow",
+          title: "Online checkout",
+          paragraphs: [
+            "The current Posterhaus checkout offers online payment through Mollie. The API validates the order and creates the payment; after the customer returns, Posterhaus reads the current order from the backend to show the recorded result.",
+          ],
+        },
+        {
+          id: "invoice-viewing",
+          title: "Invoice preview and download",
+          paragraphs: [
+            "When an invoice becomes available, Posterhaus retrieves the stored invoice payload and builds its PDF in the browser. Preview reads the payload, while download first records an audited reprint through the API.",
+          ],
+        },
+        {
+          id: "result",
+          title: "Result",
+          paragraphs: [
+            "Posterhaus connects artwork analysis, poster options, guest draft transfer, and online checkout to a saved backend order. The order detail continues to show backend state and makes the invoice available when it has been issued.",
           ],
         },
       ],
@@ -240,6 +331,14 @@ export const portfolioData: PortfolioItem[] = [
           title: "Invoice lifecycle",
           paragraphs: [
             "After an order enters production, the API creates the original invoice issue and stores its payload and audit metadata. Frontend utilities render the PDF from that payload. Preview reads the existing issue; downloading records an audited reprint. Staff status changes also trigger the relevant customer notifications.",
+          ],
+        },
+        {
+          id: "analytics",
+          title: "Analytics with MongoDB aggregation",
+          paragraphs: [
+            "An analytics endpoint summarizes how customers heard about the shops. A MongoDB aggregation uses $facet to calculate the total user count, the count with a recorded source, and counts grouped by source in one query. The grouped results are sorted by count for reporting.",
+            "This report spans both shops. The API checks for an admin or superadmin role and ACCESS_ADMIN_PANEL permission before running it through an explicitly unscoped database operation.",
           ],
         },
         {
