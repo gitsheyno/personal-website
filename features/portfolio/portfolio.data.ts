@@ -44,10 +44,18 @@ export const portfolioData: PortfolioItem[] = [
         },
         {
           id: "architecture",
-          title: "Frontend architecture",
+          title: "Architecture",
+          diagram: "plothaus-architecture",
           paragraphs: [
-            "Plothaus has a React and TypeScript frontend connected to separate backend services through an API. Pages and routes organize the customer journey; Redux Toolkit holds shared order, file, user, and interface state. A service layer handles operations such as file uploads, orders, payments, and account data.",
-            "The ordering workspace brings file handling and print options together before checkout. The frontend also supports guest drafts stored in the browser. Public pages are prerendered during the Vite build, while the interactive ordering flow runs in the browser. The production frontend is served through Nginx.",
+            "Plothaus is the customer-facing print ordering app. The order flow runs from catalog and file upload through checkout and invoice, while the API, Management Panel, payment provider, and email service handle their respective parts of the process.",
+            "React, TypeScript, Redux Toolkit, Vite, and i18next power the app. Guest files persist in browser storage; authenticated changes use API responses to refresh the order and pricing shown in Redux.",
+          ],
+          handoffs: [
+            { system: "Backend API", responsibility: "Product data, account and order persistence, final checkout validation, invoice payment approval checks, order status, and invoice payloads." },
+            { system: "Management Panel", responsibility: "Staff review invoice payment requests and advance orders through production, delivery, or pickup. Plothaus displays the resulting state." },
+            { system: "Invoice flow", responsibility: "The backend makes an invoice payload available after the production transition. Plothaus renders its PDF for preview; a download first records an audited reprint through the API." },
+            { system: "Email", responsibility: "The backend sends activation, invoice request and decision, payment status, invoice availability, delivery, and pickup messages at the relevant events. Plothaus does not send these emails itself." },
+            { system: "Mollie", responsibility: "Hosts online payment; Plothaus returns to its result page and reads the latest state from the backend." },
           ],
         },
         {
@@ -70,17 +78,37 @@ export const portfolioData: PortfolioItem[] = [
     technologies: [
       "React",
       "TypeScript",
-      "Node.js",
-      "Express.js",
-      "CI/CD",
-      "Nginx",
-      "Docker",
-      "MongoDB",
+      "Redux Toolkit",
+      "Vite",
+      "i18next",
     ],
     links: {
       demo: "https://www.posterhaus.de/",
     },
     category: "e-commerce",
+    caseStudy: {
+      introduction:
+        "Posterhaus is a customer-facing print app for designers and people making posters from their own artwork, photos, and illustrations.",
+      role: "Software Engineer, working as part of the Druckhaus development team",
+      sections: [
+        {
+          id: "architecture",
+          title: "Architecture",
+          paragraphs: [
+            "Posterhaus follows a poster order from artwork upload through checkout and delivery tracking. The React app relies on the shared backend for order data, Mollie for payment, and the Management Panel for production and fulfillment updates.",
+            "React, TypeScript, Redux Toolkit, Vite, and i18next power the app. Guest draft metadata uses localStorage and file binaries use IndexedDB. Authenticated order changes use API responses to refresh the order and pricing in Redux. Checkout currently offers online payment; invoice PDF viewing is a later order-detail feature.",
+          ],
+          diagram: "posterhaus-architecture",
+          handoffs: [
+            { system: "Backend API", responsibility: "Product rules, account and order persistence, final checkout validation, payment creation, order status, and invoice payloads." },
+            { system: "Management Panel", responsibility: "Staff manage production and fulfillment. Posterhaus shows the resulting status in the customer's order detail." },
+            { system: "Mollie", responsibility: "Hosts online payment. After payment, the customer returns to the order detail page, which reads the current order from the backend." },
+            { system: "Invoice flow", responsibility: "Once an invoice is available, Posterhaus builds a PDF in the browser from the backend payload. Downloading first records an audited reprint through the API." },
+            { system: "Email", responsibility: "The backend handles account and order notifications. Posterhaus does not send customer emails itself." },
+          ],
+        },
+      ],
+    },
   },
   {
     id: "druckhaus",

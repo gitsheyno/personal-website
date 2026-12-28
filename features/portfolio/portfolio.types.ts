@@ -3,14 +3,23 @@ export type ProjectCategory =
   | "e-commerce"
   | "package";
 
+export interface ArtifactHandoff {
+  system: string;
+  responsibility: string;
+}
+
+export interface ArtifactCaseStudySection {
+  id: string;
+  title: string;
+  paragraphs: string[];
+  diagram?: "plothaus-architecture" | "posterhaus-architecture";
+  handoffs?: ArtifactHandoff[];
+}
+
 export interface ArtifactCaseStudy {
   introduction: string;
   role: string;
-  sections: {
-    id: string;
-    title: string;
-    paragraphs: string[];
-  }[];
+  sections: ArtifactCaseStudySection[];
 }
 
 export interface PortfolioItem {

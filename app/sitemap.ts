@@ -31,5 +31,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
+    ...portfolioData
+      .filter((project) => project.caseStudy?.sections.some((section) => section.diagram))
+      .map((project) => ({
+        url: `${siteConfig.url}/artifacts/${project.id}/architecture`,
+        changeFrequency: "monthly" as const,
+        priority: 0.5,
+      })),
   ];
 }

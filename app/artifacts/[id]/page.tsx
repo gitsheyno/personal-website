@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import { SiteHeader } from "@/features/header";
-import { portfolioData } from "@/features/portfolio";
+import { ArtifactHandoffs, portfolioData } from "@/features/portfolio";
 
 interface ArtifactPageProps {
   params: Promise<{ id: string }>;
@@ -126,6 +126,19 @@ export default async function ArtifactPage({ params }: ArtifactPageProps) {
                           <p key={paragraph}>{paragraph}</p>
                         ))}
                       </div>
+                      {section.diagram && (
+                        <Link
+                          href={`/artifacts/${project.id}/architecture`}
+                          className="inline-flex min-h-11 w-fit items-center gap-2 border border-site-navy px-5 text-sm font-bold text-site-navy transition-colors hover:bg-site-navy hover:text-site-white md:col-start-2"
+                        >
+                          View flow diagram <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        </Link>
+                      )}
+                      {section.handoffs && (
+                        <div className="md:col-span-2">
+                          <ArtifactHandoffs items={section.handoffs} />
+                        </div>
+                      )}
                     </section>
                   ))}
                 </div>
