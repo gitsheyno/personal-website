@@ -1,7 +1,7 @@
 ```mermaid
 flowchart TD
     accTitle: Posterhaus poster ordering flow
-    accDescr: A customer starts a poster, uploads artwork, chooses and validates options, then checks out. Guest files transfer after sign-in. The customer pays online through Mollie or chooses invoice payment, and Posterhaus reads the latest order status and invoice from the backend.
+    accDescr: A customer starts a poster, uploads artwork, chooses and validates options, then checks out. Guest files transfer after sign-in. Mollie handles online payment, and Posterhaus reads the latest order status and invoice from the backend.
 
     A["Open Posterhaus"] --> B["Start a poster"]
     B --> C{"Active account?"}
@@ -27,11 +27,8 @@ flowchart TD
 
     Q --> R["Review poster and delivery"]
     R --> S["Confirm order via API"]
-    S --> T{"Payment method?"}
-    T -- Online --> Y["Pay online with Mollie"]
-    T -- Invoice --> Z["Choose invoice payment"]
-    Y --> U["Return to order detail"]
-    Z --> U
+    S --> T["Pay online with Mollie"]
+    T --> U["Return to order detail"]
     U --> V["Fetch latest order status"]
     V --> W["Track order and delivery"]
     V --> X["Preview or download invoice"]
@@ -39,7 +36,7 @@ flowchart TD
     classDef decision fill:#fff3dc,stroke:#a06600,color:#0b1b38
     classDef handoff fill:#fbe9ec,stroke:#c6263e,color:#0b1b38
     classDef outcome fill:#e8f4ef,stroke:#2e6e5b,color:#0b1b38
-    class C,J,N,T decision
-    class L,S,Y,Z handoff
+    class C,J,N decision
+    class L,S,T handoff
     class U,V,W,X outcome
 ```

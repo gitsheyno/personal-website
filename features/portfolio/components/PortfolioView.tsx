@@ -17,7 +17,7 @@ export function PortfolioView({ projects }: PortfolioViewProps) {
             Artifacts
           </h1>
           <p className="mt-6 max-w-2xl text-lg font-medium leading-8 text-site-white">
-            Projects I have built across web applications, online shops, and shared tools.
+            Projects I have built across web applications, online shops, backend services, and shared tools.
             Each entry shows the work, the stack, and the links available to view it.
           </p>
         </div>

@@ -7,6 +7,7 @@ import { SiteHeader } from "@/features/header";
 import {
   PlothausArchitectureDiagram,
   PosterhausArchitectureDiagram,
+  ServiceApiArchitectureDiagram,
   portfolioData,
 } from "@/features/portfolio";
 
@@ -79,7 +80,9 @@ export default async function ArchitecturePage({ params }: ArchitecturePageProps
           </div>
         </header>
         <article className="mx-auto max-w-6xl px-5 pb-20 pt-4 sm:px-6 md:px-8 md:pb-28">
-          {architecture.diagram === "plothaus-architecture" ? (
+          {architecture.diagram === "service-api-architecture" ? (
+            <ServiceApiArchitectureDiagram />
+          ) : architecture.diagram === "plothaus-architecture" ? (
             <PlothausArchitectureDiagram />
           ) : (
             <PosterhausArchitectureDiagram />

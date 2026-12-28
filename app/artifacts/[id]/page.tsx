@@ -70,7 +70,7 @@ export default async function ArtifactPage({ params }: ArtifactPageProps) {
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All artifacts
               </Link>
               <p className="mt-8 text-xs font-bold uppercase tracking-[0.18em] text-[#d6b678]">
-                {project.category.replace("-", " ")}
+                {project.typeLabel ?? project.category.replace("-", " ")}
               </p>
               <h1 className="mt-4 max-w-4xl text-5xl font-bold tracking-[-0.055em] sm:text-6xl">
                 {project.description.name}
@@ -106,6 +106,25 @@ export default async function ArtifactPage({ params }: ArtifactPageProps) {
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               )}
+              {project.relatedProjectIds && (
+                <nav aria-label="Related artifacts" className="mt-8 flex flex-wrap items-center gap-3">
+                  <span className="text-sm font-semibold text-site-white/75">Related artifacts:</span>
+                  {project.relatedProjectIds.map((relatedId) => {
+                    const relatedProject = portfolioData.find((item) => item.id === relatedId);
+                    if (!relatedProject) return null;
+
+                    return (
+                      <Link
+                        key={relatedId}
+                        href={`/artifacts/${relatedId}`}
+                        className="inline-flex min-h-11 items-center gap-1 border border-site-white/40 px-3 text-sm font-bold text-site-white transition-colors hover:border-site-white hover:bg-site-white hover:text-site-navy"
+                      >
+                        {relatedProject.description.name} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    );
+                  })}
+                </nav>
+              )}
             </div>
           </header>
 
@@ -131,7 +150,7 @@ export default async function ArtifactPage({ params }: ArtifactPageProps) {
                           href={`/artifacts/${project.id}/architecture`}
                           className="inline-flex min-h-11 w-fit items-center gap-2 border border-site-navy px-5 text-sm font-bold text-site-navy transition-colors hover:bg-site-navy hover:text-site-white md:col-start-2"
                         >
-                          View flow diagram <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                          View diagram <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                         </Link>
                       )}
                       {section.handoffs && (

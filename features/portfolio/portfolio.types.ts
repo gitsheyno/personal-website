@@ -1,6 +1,7 @@
 export type ProjectCategory =
   | "web-app"
   | "e-commerce"
+  | "backend"
   | "package";
 
 export interface ArtifactHandoff {
@@ -12,7 +13,7 @@ export interface ArtifactCaseStudySection {
   id: string;
   title: string;
   paragraphs: string[];
-  diagram?: "plothaus-architecture" | "posterhaus-architecture";
+  diagram?: "plothaus-architecture" | "posterhaus-architecture" | "service-api-architecture";
   handoffs?: ArtifactHandoff[];
 }
 
@@ -27,6 +28,8 @@ export interface PortfolioItem {
   img: string;
   imageAlt?: string;
   imageFit?: "cover" | "contain";
+  typeLabel?: string;
+  relatedProjectIds?: string[];
   description: {
     name: string;
     title: string;

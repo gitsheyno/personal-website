@@ -8,7 +8,7 @@ interface MermaidDiagramProps {
   source: string;
 }
 
-const minZoom = 0.25;
+const minZoom = 0.1;
 const maxZoom = 2;
 
 export function MermaidDiagram({ source }: MermaidDiagramProps) {

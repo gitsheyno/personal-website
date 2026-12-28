@@ -59,6 +59,14 @@ export const portfolioData: PortfolioItem[] = [
           ],
         },
         {
+          id: "authentication",
+          title: "Authentication and protected routes",
+          paragraphs: [
+            "After login, Service API issues a shop-bound JWT in an HttpOnly cookie. Plothaus sends the cookie with API requests and does not read the token in browser code. At startup and on protected navigation, the app requests the current user profile from the backend to establish session and activation state.",
+            "Protected routes send unauthenticated visitors to login and unactivated accounts to activation before showing order, checkout, and account pages. Permission checks also gate admin views, with a backend recheck for sensitive access. The API remains responsible for authorizing each request and verifying order ownership or staff permissions.",
+          ],
+        },
+        {
           id: "contributions",
           title: "What I built",
           paragraphs: [
@@ -95,14 +103,14 @@ export const portfolioData: PortfolioItem[] = [
           id: "problem",
           title: "The problem",
           paragraphs: [
-            "A poster design deserves a print that looks as considered as the artwork itself. Posterhaus gives designers and creators a simple path from idea to finished poster: upload the design, choose the print configuration, pay online or by invoice, and have the posters delivered.",
+            "A poster design deserves a print that looks as considered as the artwork itself. Posterhaus gives designers and creators a simple path from idea to finished poster: upload the design, choose the print configuration, pay online, and have the posters delivered.",
           ],
         },
         {
           id: "platform",
           title: "What the platform does",
           paragraphs: [
-            "Customers upload their artwork, review the file, choose poster options, and check the price before choosing online or invoice payment. Guests can start with a browser draft and transfer their files after signing in. The order detail shows the latest status through delivery and, when available, an invoice preview or download.",
+            "Customers upload their artwork, review the file, choose poster options, and check the price before paying online. Guests can start with a browser draft and transfer their files after signing in. The order detail shows the latest status through delivery and, when available, an invoice preview or download.",
           ],
         },
         {
@@ -110,7 +118,7 @@ export const portfolioData: PortfolioItem[] = [
           title: "Architecture",
           paragraphs: [
             "Posterhaus is a hybrid feature based React architecture. Redux Toolkit holds shared state in feature slices for files, orders, products, and checkout. Pages and reusable components handle the UI, while services coordinate business workflows and api_calls handles backend requests. Authentication uses React Context; local UI state stays in components. React Router connects the pages, and public pages are prerendered for SEO.",
-            "React, TypeScript, Redux Toolkit, Vite, and i18next power the app. Guest draft metadata uses localStorage and file binaries use IndexedDB. Authenticated order changes use API responses to refresh the order and pricing in Redux. Checkout offers online or invoice payment; invoice PDF viewing is a later order-detail feature.",
+            "React, TypeScript, Redux Toolkit, Vite, and i18next power the app. Guest draft metadata uses localStorage and file binaries use IndexedDB. Authenticated order changes use API responses to refresh the order and pricing in Redux. Checkout currently offers online payment; invoice PDF viewing is a later order-detail feature.",
           ],
           diagram: "posterhaus-architecture",
           handoffs: [
@@ -119,6 +127,126 @@ export const portfolioData: PortfolioItem[] = [
             { system: "Mollie", responsibility: "Hosts online payment. After payment, the customer returns to the order detail page, which reads the current order from the backend." },
             { system: "Invoice flow", responsibility: "Once an invoice is available, Posterhaus builds a PDF in the browser from the backend payload. Downloading first records an audited reprint through the API." },
             { system: "Email", responsibility: "The backend handles account and order notifications. Posterhaus does not send customer emails itself." },
+          ],
+        },
+        {
+          id: "authentication",
+          title: "Authentication and protected routes",
+          paragraphs: [
+            "Service API issues a shop-bound JWT in an HttpOnly cookie after login. Posterhaus sends that cookie with API requests; React Context holds the current user and authentication status, rather than the token itself. On startup, the app asks the API for the current user and refreshes that state after login or logout.",
+            "Route guards require authentication and account activation for profile, order, and checkout pages. The poster workspace remains available for anonymous guests. A separate permission guard limits the admin page. An unauthorized API response clears the current session in the UI, while a permission denial leaves the session intact; the backend enforces access to the data and actions.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "druckhaus-service-api",
+    description: {
+      name: "Service API",
+      title: "A shared TypeScript commerce backend for Plothaus and Posterhaus, connecting print configuration, orders, payments, invoicing, and fulfillment.",
+    },
+    img: "/druckhaus-service-api.svg",
+    imageAlt: "Abstract illustration of connected shop, API, and data layers",
+    typeLabel: "Backend / API platform",
+    relatedProjectIds: ["plothaus", "posterhaus"],
+    technologies: ["Node.js", "Express.js", "TypeScript", "MongoDB", "Mongoose", "S3-compatible object storage", "Mollie", "Nodemailer", "Docker", "Nginx"],
+    links: {},
+    category: "backend",
+    caseStudy: {
+      introduction:
+        "Service API is a multitenant commerce monolith running in Docker. It currently serves two ecommerce storefronts, Plothaus and Posterhaus, plus the Management Panel. The shops have different customer experiences but share product rules, accounts, files, pricing, checkout, invoices, and order status. Customer and staff requests carry a shop identity so data and sessions remain scoped to the correct brand.",
+      role: "Software Engineer, working as part of the Druckhaus development team",
+      sections: [
+        {
+          id: "context",
+          title: "Context",
+          paragraphs: [
+            "Plothaus and Posterhaus serve different print needs, while the internal Management Panel oversees orders from both. Service API connects these products to shared order and production data while preserving each shop’s identity.",
+          ],
+        },
+        {
+          id: "problem",
+          title: "The problem",
+          paragraphs: [
+            "The shops needed consistent print-order logic without duplicating business rules in each frontend. The backend also had to handle a difficult handoff: customers can configure files as guests, then sign in and transfer that draft into a real order before checkout. Payment callbacks and staff actions must update the correct order even when they arrive later or are repeated.",
+          ],
+        },
+        {
+          id: "platform",
+          title: "What the backend does",
+          paragraphs: [
+            "Nginx forwards requests with a trusted shop key. The API validates shop context first, then authenticates the user session. Tenant-owned database queries stay scoped to that shop. Both storefronts load product rules from the API; server-side file preparation and pricing use that configuration when saving orders.",
+            "The API can reuse or create an editable account order without discarding an existing cart. Guest files transfer with stable identities, and duplicate attempts or filename conflicts receive explicit handling. Uploaded binaries go to S3-compatible storage, while MongoDB holds file and order records. Pricing combines file totals, shipping, and promotions into an order snapshot in cents.",
+            "At checkout, the API validates address snapshots and order state. It creates a Mollie payment, accepts an approved pay-by-invoice order, or records a special order for manual review where the storefront supports it. Later webhooks and staff actions update order status, invoice data, and customer notifications.",
+          ],
+        },
+        {
+          id: "architecture",
+          title: "Architecture",
+          diagram: "service-api-architecture",
+          paragraphs: [
+            "The Express and TypeScript monolith runs in Docker and groups routes around accounts, products, orders, files, payments, invoices, and management. Nginx supplies the shop key; middleware validates shop context before authentication and domain handlers run. Mongoose models store application state in MongoDB; object storage holds file binaries. Mollie and email transport handle payment and notifications outside the API.",
+            "The diagrams show the system boundaries and the order lifecycle from authenticated order creation through payment, production, and invoice delivery. DHL shipping support is available behind configuration and is disabled by default.",
+          ],
+          handoffs: [
+            { system: "Plothaus and Posterhaus", responsibility: "Load product rules, transfer configured files, and display the order and payment state returned by the API." },
+            { system: "Management Panel", responsibility: "Uses permission-checked staff routes to operate orders across shops and update production or fulfillment status." },
+            { system: "MongoDB", responsibility: "Stores shop-scoped customer, file, order, invoice, and shipping records through Mongoose models." },
+            { system: "Object storage", responsibility: "Stores uploaded print files; the API controls access and file attachment to orders." },
+            { system: "Mollie", responsibility: "Hosts online payment and sends webhooks that the API reconciles with the stored order." },
+            { system: "Email transport", responsibility: "Sends customer notifications triggered by account, payment, and order events." },
+          ],
+        },
+        {
+          id: "tenant-isolation",
+          title: "Tenant isolation",
+          paragraphs: [
+            "Request-scoped context uses AsyncLocalStorage. Tenant-owned Mongoose queries and aggregates add a shop filter, while shop-bound JWTs prevent a session from crossing brands. Cross-shop management work uses explicit permission checks and narrowly reasoned unscoped database access.",
+          ],
+        },
+        {
+          id: "authentication",
+          title: "Authentication and access control",
+          paragraphs: [
+            "Nginx supplies the trusted shop key, which the API validates before authentication. On login, the service checks credentials and issues a signed JWT containing the user identity, role, and shop key in an HttpOnly cookie. Protected requests verify the token and reject sessions from another shop before reaching the domain handler. Logout clears the cookie; public routes and payment webhooks follow their own entry rules.",
+            "Role-based access control combines roles, granular permissions, and resource ownership. Management access requires an admin or superadmin role and the ACCESS_ADMIN_PANEL permission; staff order actions can require MANAGE_ORDERS. Customer actions verify ownership of the relevant order. Frontend route guards shape navigation, while the API makes the final authorization decision for data and mutations.",
+          ],
+        },
+        {
+          id: "guest-transfer",
+          title: "Guest transfer and files",
+          paragraphs: [
+            "An authenticated ensure-open request reuses or creates an editable order. Stable guest draft and file identities support guarded transfer into that order, with explicit conflict responses instead of silently replacing customer files. The API authorizes the target order before streaming an upload, then prepares metadata and attaches the stored file to the order.",
+          ],
+        },
+        {
+          id: "payment-reconciliation",
+          title: "Payment reconciliation",
+          paragraphs: [
+            "Checkout validates confirmed addresses and current order state before payment. For online checkout, a webhook checks payment state with Mollie, resolves the shop from payment metadata and the stored order, and ignores stale or duplicate transitions. Invoice checkout checks account approval and limits. Plothaus exposes online, invoice, and special-order paths; Posterhaus currently exposes online checkout.",
+          ],
+        },
+        {
+          id: "invoice-checkout",
+          title: "Atomic invoice checkout",
+          paragraphs: [
+            "Pay-by-invoice checkout runs in a MongoDB transaction. It reloads the OPEN order, checks customer ownership, confirmed addresses and shipment method, recalculates the total, and checks that the company account is still approved and within its invoice limit.",
+            "A guarded write to the customer record requires the approval status to remain approved. If a staff decision changes that status during checkout, the operations conflict instead of accepting an order from an outdated approval check. When checkout succeeds, the invoice payment becomes INVOICE_OPEN, the order advances to IN_PROGRESS, and any promotion use is saved in the same transaction. A failure rolls those writes back together.",
+          ],
+        },
+        {
+          id: "invoice-lifecycle",
+          title: "Invoice lifecycle",
+          paragraphs: [
+            "After an order enters production, the API creates the original invoice issue and stores its payload and audit metadata. Frontend utilities render the PDF from that payload. Preview reads the existing issue; downloading records an audited reprint. Staff status changes also trigger the relevant customer notifications.",
+          ],
+        },
+        {
+          id: "result",
+          title: "Result",
+          paragraphs: [
+            "The two customer storefronts and the operations interface share business rules and order state. Guest checkout can preserve configured print files through sign-in, while browser drafts, API orders, object storage, payment events, and staff actions have clear ownership boundaries. Invoice preview and reprints remain auditable, with notifications tied to order events.",
           ],
         },
       ],

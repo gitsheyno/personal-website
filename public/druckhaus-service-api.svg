@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title description">
+  <title id="title">Druckhaus Service API</title>
+  <desc id="description">Two print storefronts connect to a shared API, which connects to data and file storage.</desc>
+  <rect width="1200" height="800" fill="#0b1b38"/>
+  <path d="M0 164H1200M0 636H1200" stroke="#23395b" stroke-width="2"/>
+  <path d="M160 0V800M1040 0V800" stroke="#23395b" stroke-width="2"/>
+
+  <path d="M370 260H516M370 540H516M684 400H836" fill="none" stroke="#80deea" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="444" cy="260" r="11" fill="#80deea"/>
+  <circle cx="444" cy="540" r="11" fill="#80deea"/>
+  <circle cx="760" cy="400" r="11" fill="#80deea"/>
+
+  <rect x="160" y="178" width="210" height="164" rx="18" fill="#172c4c" stroke="#80deea" stroke-width="5"/>
+  <rect x="188" y="210" width="154" height="19" rx="9" fill="#80deea"/>
+  <rect x="188" y="251" width="99" height="13" rx="6" fill="#97a9c5"/>
+  <rect x="188" y="281" width="122" height="13" rx="6" fill="#97a9c5"/>
+
+  <rect x="160" y="458" width="210" height="164" rx="18" fill="#172c4c" stroke="#d6b678" stroke-width="5"/>
+  <rect x="188" y="490" width="154" height="19" rx="9" fill="#d6b678"/>
+  <rect x="188" y="531" width="110" height="13" rx="6" fill="#97a9c5"/>
+  <rect x="188" y="561" width="132" height="13" rx="6" fill="#97a9c5"/>
+
+  <rect x="516" y="196" width="168" height="408" rx="24" fill="#f5f1e9"/>
+  <rect x="545" y="228" width="110" height="110" rx="22" fill="#c6263e"/>
+  <path d="M578 284h44m-22-22v44" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+  <rect x="547" y="375" width="106" height="15" rx="7" fill="#0b1b38"/>
+  <rect x="547" y="412" width="106" height="15" rx="7" fill="#0b1b38"/>
+  <rect x="547" y="449" width="106" height="15" rx="7" fill="#0b1b38"/>
+  <rect x="547" y="486" width="106" height="15" rx="7" fill="#0b1b38"/>
+  <circle cx="600" cy="559" r="12" fill="#80deea"/>
+
+  <ellipse cx="936" cy="264" rx="100" ry="34" fill="#80deea"/>
+  <path d="M836 264v184c0 19 45 34 100 34s100-15 100-34V264" fill="#214d61" stroke="#80deea" stroke-width="5"/>
+  <path d="M836 324c0 19 45 34 100 34s100-15 100-34M836 386c0 19 45 34 100 34s100-15 100-34" fill="none" stroke="#80deea" stroke-width="5"/>
+  <ellipse cx="936" cy="264" rx="100" ry="34" fill="none" stroke="#80deea" stroke-width="5"/>
+  <path d="M936 482v92" stroke="#80deea" stroke-width="8" stroke-linecap="round"/>
+  <rect x="858" y="574" width="156" height="54" rx="12" fill="#d6b678"/>
+  <path d="M887 601h98" stroke="#0b1b38" stroke-width="9" stroke-linecap="round"/>
+</svg>

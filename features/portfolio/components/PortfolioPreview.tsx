@@ -6,6 +6,7 @@ import { ProjectCard } from "./ProjectCard";
 const featuredProjectIds = new Set([
   "plothaus",
   "posterhaus",
+  "druckhaus-service-api",
   "druckhaus",
   "pickshare-logistics-tools",
   "knime",
@@ -32,7 +33,7 @@ export function PortfolioPreview() {
           </Link>
         </div>
         <p className="mt-5 max-w-2xl text-base leading-7 text-zinc-700">
-          Online shops, print services, logistics tools, and analytics work.
+          Online shops, print services, backend systems, logistics tools, and analytics work.
         </p>
         <div className="mt-10 border-t border-site-navy/20">
           {portfolioData.filter((project) => featuredProjectIds.has(project.id)).map((project) => (

@@ -21,7 +21,7 @@ export function ProjectCard({ project, theme = "dark", showImage = true, number 
           <p className="mb-3 text-sm font-bold tabular-nums text-site-red" aria-hidden="true">{number}</p>
         )}
         <p className={cn("text-xs font-bold uppercase tracking-[0.16em]", light ? "text-zinc-600" : "text-site-white/60")}>
-          {project.category.replace("-", " ")}
+          {project.typeLabel ?? project.category.replace("-", " ")}
         </p>
         <h2 className={cn("mt-3 text-2xl font-semibold tracking-[-0.035em] sm:text-3xl", light ? "text-site-navy" : "text-site-white")}>
           <Link
