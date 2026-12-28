@@ -22,9 +22,12 @@ export async function generateMetadata({ params }: ArtifactPageProps): Promise<M
     return {};
   }
 
-  const title = `${project.description.name} | Artifacts | ${siteConfig.name}`;
-  const description = project.description.title;
+  const title = project.caseStudy
+    ? `${project.caseStudy.seoTitle} | ${siteConfig.name}`
+    : `${project.description.name} | Artifacts | ${siteConfig.name}`;
+  const description = project.caseStudy?.seoDescription ?? project.description.title;
   const url = `/artifacts/${project.id}`;
+  const image = project.socialImage ?? siteConfig.socialImage;
 
   return {
     title,
@@ -37,13 +40,13 @@ export async function generateMetadata({ params }: ArtifactPageProps): Promise<M
       title,
       description,
       url,
-      images: [siteConfig.socialImage],
+      images: [image],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title,
       description,
-      images: [siteConfig.socialImage.url],
+      images: [image.url],
     },
   };
 }

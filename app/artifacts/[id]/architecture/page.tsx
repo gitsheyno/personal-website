@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import { SiteHeader } from "@/features/header";
 import {
+  ManagementPanelArchitectureDiagram,
   PlothausArchitectureDiagram,
   PosterhausArchitectureDiagram,
   ServiceApiArchitectureDiagram,
@@ -28,9 +29,11 @@ export async function generateMetadata({ params }: ArchitecturePageProps): Promi
 
   if (!project || !architecture) return {};
 
-  const title = `${project.description.name} Architecture | ${siteConfig.name}`;
-  const description = architecture.paragraphs[0];
+  const pageTitle = project.caseStudy?.architectureSeoTitle ?? `${project.description.name} Architecture`;
+  const title = `${pageTitle} | ${siteConfig.name}`;
+  const description = project.caseStudy?.architectureSeoDescription ?? architecture.paragraphs[0];
   const url = `/artifacts/${project.id}/architecture`;
+  const image = project.socialImage ?? siteConfig.socialImage;
 
   return {
     title,
@@ -43,13 +46,13 @@ export async function generateMetadata({ params }: ArchitecturePageProps): Promi
       title,
       description,
       url,
-      images: [siteConfig.socialImage],
+      images: [image],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title,
       description,
-      images: [siteConfig.socialImage.url],
+      images: [image.url],
     },
   };
 }
@@ -84,8 +87,10 @@ export default async function ArchitecturePage({ params }: ArchitecturePageProps
             <ServiceApiArchitectureDiagram />
           ) : architecture.diagram === "plothaus-architecture" ? (
             <PlothausArchitectureDiagram />
-          ) : (
+          ) : architecture.diagram === "posterhaus-architecture" ? (
             <PosterhausArchitectureDiagram />
+          ) : (
+            <ManagementPanelArchitectureDiagram />
           )}
         </article>
       </main>

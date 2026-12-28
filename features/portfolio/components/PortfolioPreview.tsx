@@ -7,6 +7,7 @@ const featuredProjectIds = new Set([
   "plothaus",
   "posterhaus",
   "druckhaus-service-api",
+  "druckhaus-management-panel",
   "druckhaus",
   "pickshare-logistics-tools",
   "knime",

@@ -4,7 +4,7 @@ import { SiteHeader } from "@/features/header";
 import { PortfolioSection } from "@/features/portfolio";
 
 const title = `Artifacts | ${siteConfig.name}`;
-const description = `Selected web applications, online shops, and shared tools built by ${siteConfig.name}.`;
+const description = `Explore ${siteConfig.name}'s software engineering case studies, including Plothaus, Posterhaus, Service API, and their architecture and ordering workflows.`;
 
 export const metadata: Metadata = {
   title,

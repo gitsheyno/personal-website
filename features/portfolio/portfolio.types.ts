@@ -13,13 +13,17 @@ export interface ArtifactCaseStudySection {
   id: string;
   title: string;
   paragraphs: string[];
-  diagram?: "plothaus-architecture" | "posterhaus-architecture" | "service-api-architecture";
+  diagram?: "plothaus-architecture" | "posterhaus-architecture" | "service-api-architecture" | "management-panel-architecture";
   handoffs?: ArtifactHandoff[];
 }
 
 export interface ArtifactCaseStudy {
   introduction: string;
   role: string;
+  seoTitle: string;
+  seoDescription: string;
+  architectureSeoTitle?: string;
+  architectureSeoDescription?: string;
   sections: ArtifactCaseStudySection[];
 }
 
@@ -28,6 +32,12 @@ export interface PortfolioItem {
   img: string;
   imageAlt?: string;
   imageFit?: "cover" | "contain";
+  socialImage?: {
+    url: string;
+    width: number;
+    height: number;
+    alt: string;
+  };
   typeLabel?: string;
   relatedProjectIds?: string[];
   description: {
