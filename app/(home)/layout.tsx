@@ -3,8 +3,6 @@ import { siteConfig } from "@/config/site";
 import { SiteHeader } from "@/features/header";
 import { serializeJsonLd } from "@/lib/json-ld";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: siteConfig.title,
   description: siteConfig.description,

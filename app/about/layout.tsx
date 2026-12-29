@@ -3,8 +3,6 @@ import { siteConfig } from "@/config/site";
 import { profile } from "@/config/profile";
 import { SiteHeader } from "@/features/header";
 
-export const dynamic = "force-dynamic";
-
 const title = `About | ${siteConfig.name}`;
 const description = `Meet ${siteConfig.name}, a software engineer in Bochum with a ${profile.education.degree} from Berlin. Explore work in commerce, analytics, and English- and German-speaking teams.`;
 

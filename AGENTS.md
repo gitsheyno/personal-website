@@ -33,8 +33,9 @@ Start with the files relevant to the task:
 - Use Next.js `metadata` or `generateMetadata` for head tags. Dynamic artifact
   layouts derive metadata from `features/portfolio/portfolio.data.ts`. Keep
   JSON-LD data in layouts and escape it with `lib/json-ld.ts`.
-- Home and About render on demand for LinkedIn recommendations. Preserve that
-  behavior when changing fetch or route configuration. Do not add review stars
+- Home and About fetch LinkedIn recommendations in their pages. Do not force
+  a rendering mode in the layouts or on the fetch without a specific request.
+  Verify the resulting mode in the production build. Do not add review stars
   or rating structured data for colleague recommendations.
 - When changing a public route, canonical URL, or Open Graph image, check its
   layout, `app/sitemap.ts`, `app/robots.ts`, and `config/site.ts` as applicable.
