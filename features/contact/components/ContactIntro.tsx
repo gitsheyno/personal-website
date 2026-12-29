@@ -1,5 +1,6 @@
 import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import Link from "next/link";
+import { FaXing } from "react-icons/fa";
 import { contactIntro } from "../contact.data";
 
 export function ContactIntro() {
@@ -19,7 +20,7 @@ export function ContactIntro() {
           Open to: {contactIntro.roles.join(", ")}.
         </p>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
+        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <article className="border border-site-white/25 p-6">
             <Linkedin className="h-5 w-5" aria-hidden="true" />
             <h2 className="mt-5 text-xl font-semibold">LinkedIn</h2>
@@ -48,6 +49,21 @@ export function ContactIntro() {
               className="mt-5 inline-flex min-h-11 items-center gap-1 text-sm font-bold text-site-white underline decoration-site-red underline-offset-4 hover:text-site-white/70"
             >
               View GitHub <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </article>
+          <article className="border border-site-white/25 p-6">
+            <FaXing className="h-5 w-5" aria-hidden="true" />
+            <h2 className="mt-5 text-xl font-semibold">XING</h2>
+            <p className="mt-3 text-sm leading-6 text-site-white/75">
+              {contactIntro.xingDescription}
+            </p>
+            <a
+              href={contactIntro.socialLinks.xing}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex min-h-11 items-center gap-1 text-sm font-bold text-site-white underline decoration-site-red underline-offset-4 hover:text-site-white/70"
+            >
+              View XING <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </article>
           <article className="border border-site-white/25 p-6">

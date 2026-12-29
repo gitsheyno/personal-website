@@ -49,6 +49,7 @@ export function ExperienceCard({
                           sizes="48px"
                           quality={85}
                           alt={`${experience.company} logo`}
+                          loading="lazy"
                           className={`h-full w-full rounded-lg ${
                             experience.imageFit === "contain"
                               ? "bg-white object-contain p-1.5"

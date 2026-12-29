@@ -1,6 +1,7 @@
 import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { FaXing } from "react-icons/fa";
 import type { HeroContent } from "../hero.types";
 
 interface HeroViewProps {
@@ -67,6 +68,15 @@ export function HeroView({ content }: HeroViewProps) {
                 <Linkedin className="h-4 w-4" aria-hidden="true" /> LinkedIn
                 <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
               </a>
+              <a
+                href={content.socialLinks.xing}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-site-white transition-colors hover:text-site-white/70"
+              >
+                <FaXing className="h-4 w-4" aria-hidden="true" /> XING
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              </a>
             </div>
 
             <div className="mt-7 flex flex-wrap gap-3">
@@ -92,7 +102,7 @@ export function HeroView({ content }: HeroViewProps) {
               src={content.portrait}
               alt={content.portraitAlt}
               fill
-              priority
+              loading="lazy"
               sizes="(min-width: 1024px) 256px, (min-width: 640px) 224px, 192px"
               quality={80}
               className="object-cover object-bottom"

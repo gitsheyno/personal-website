@@ -29,6 +29,17 @@ export const aboutContent = {
     ...experience,
     summary: experienceSummaries[experience.id] ?? experience.achievements[0],
   })),
+  education: {
+    degree: "Master’s in IT Management",
+    institution: "Berlin School of Business and Innovation",
+    location: "Berlin, Germany",
+    period: "2023–2025",
+  },
+  languages: [
+    { name: "English", proficiency: "Full professional proficiency" },
+    { name: "German", proficiency: "Professional working proficiency" },
+  ],
+  languagesSummary: "I’ve worked in both English and German.",
   technologies: Array.from(
     new Set(experiences.flatMap((experience) => experience.technologies)),
   ),

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "@/app/globals.css";
 import { SiteBackground } from "@/components/layout/SiteBackground";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { siteConfig } from "@/config/site";
 
@@ -65,10 +66,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.className}>
+    <html lang="en" data-scroll-behavior="smooth" className={inter.className}>
       <body className="min-h-screen bg-site-background text-site-text antialiased">
         <SiteBackground />
         {children}
+        <SiteFooter />
         <StructuredData />
       </body>
     </html>

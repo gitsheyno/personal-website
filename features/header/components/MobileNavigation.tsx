@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { Github, Linkedin, Mail, Phone } from "lucide-react";
+import { FaXing } from "react-icons/fa";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import type { HeaderIdentity, NavigationItem } from "../header.types";
@@ -97,6 +98,11 @@ export function MobileNavigation({
                     label="LinkedIn"
                   >
                     <Linkedin className="h-5 w-5" />
+                  </SocialButton>
+                )}
+                {company.socialLinks.xing && (
+                  <SocialButton href={company.socialLinks.xing} label="XING">
+                    <FaXing className="h-5 w-5" aria-hidden="true" />
                   </SocialButton>
                 )}
                 {company.socialLinks.email && (

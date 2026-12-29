@@ -32,5 +32,6 @@ export const siteConfig = {
   socialLinks: [
     profile.socialLinks.github,
     profile.socialLinks.linkedin,
+    profile.socialLinks.xing,
   ],
 } as const;

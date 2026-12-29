@@ -9,11 +9,12 @@ export const portfolioData: PortfolioItem[] = [
       title: "Custom poster printing, from artwork upload to checkout",
     },
     img: "/posterhaus.webp",
+    imageAlt: "Poster prints and artwork displayed beside a large-format printer",
     socialImage: {
       url: "/posterhaus.webp",
       width: 1200,
       height: 800,
-      alt: "Posterhaus poster ordering platform preview",
+      alt: "Poster prints and artwork displayed beside a large-format printer",
     },
     technologies: [
       "React",
@@ -590,11 +591,12 @@ export const portfolioData: PortfolioItem[] = [
       title: "Architectural plan printing, from file upload to checkout",
     },
     img: "/plothaus.webp",
+    imageAlt: "Architectural plans beside a large-format plotter in a print studio",
     socialImage: {
       url: "/plothaus.webp",
       width: 1200,
       height: 800,
-      alt: "Plothaus print ordering platform preview",
+      alt: "Architectural plans beside a large-format plotter in a print studio",
     },
     technologies: [
       "React",
@@ -930,6 +932,7 @@ export const portfolioData: PortfolioItem[] = [
       title: "Digital platform for sustainable print services",
     },
     img: "/druckhaus.webp",
+    imageAlt: "Industrial printing presses with printed sheets laid out in front",
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     links: {
       demo: "https://www.druckhaus.co/",
@@ -956,6 +959,7 @@ export const portfolioData: PortfolioItem[] = [
       title: "Open-source analytics platform",
     },
     img: "/knime.webp",
+    imageAlt: "Analytics charts and dashboards displayed on a laptop screen",
     technologies: ["Vue.js", "Nuxt 3", "TypeScript", "SCSS"],
     links: {
       demo: "https://www.knime.com/downloads",
@@ -970,6 +974,7 @@ export const portfolioData: PortfolioItem[] = [
       title: "Light, guilt-free recipes",
     },
     img: "/low-carb.webp",
+    imageAlt: "Low-carb meal with chicken, avocado, egg, and vegetables",
     technologies: ["React", "Node.js", "Tailwind CSS", "SQLite"],
     links: {
       demo: "https://low-carb-diet-tan.vercel.app/",
@@ -984,6 +989,7 @@ export const portfolioData: PortfolioItem[] = [
       title: "AI assistance as a Fitness Coach",
     },
     img: "/gym.webp",
+    imageAlt: "Gym interior with weight racks, benches, and exercise equipment",
     technologies: ["Next.js", "PostgreSQL", "TypeScript", "Tailwind CSS"],
     links: {
       demo: "https://coach-ai-khaki.vercel.app/",

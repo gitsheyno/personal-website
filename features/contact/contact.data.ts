@@ -19,5 +19,6 @@ export const contactIntro = {
   socialLinks: profile.socialLinks,
   linkedinDescription: "The best place to reach me about a role or referral. Include the role, team, and work setup.",
   githubDescription: "Explore my public code and projects.",
+  xingDescription: "Connect with me on XING for professional opportunities.",
   recruiterDescription: "Prefer a direct note? Email me or use the contact form below.",
 } as const;

@@ -60,6 +60,32 @@ export function AboutPageView() {
           </section>
 
           <section className="grid gap-6 py-12 md:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] md:gap-16 md:py-16">
+            <h2 className="text-3xl font-bold tracking-[-0.04em]">Education</h2>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-zinc-600">{aboutContent.education.period}</p>
+              <h3 className="mt-2 text-xl font-bold">{aboutContent.education.degree}</h3>
+              <p className="mt-1 text-sm font-medium text-zinc-700">
+                {aboutContent.education.institution} · {aboutContent.education.location}
+              </p>
+            </div>
+          </section>
+
+          <section className="grid gap-6 py-12 md:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] md:gap-16 md:py-16">
+            <h2 className="text-3xl font-bold tracking-[-0.04em]">Languages</h2>
+            <div>
+              <p className="text-lg leading-8 text-zinc-800">{aboutContent.languagesSummary}</p>
+              <ul className="mt-6 grid gap-2 sm:grid-cols-2">
+                {aboutContent.languages.map((language) => (
+                  <li key={language.name} className="border-l-2 border-site-navy pl-4 text-zinc-800">
+                    <strong className="font-bold text-site-navy">{language.name}</strong>
+                    <span className="ml-2">{language.proficiency}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <section className="grid gap-6 py-12 md:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] md:gap-16 md:py-16">
             <h2 className="text-3xl font-bold tracking-[-0.04em]">Tools I’ve worked with</h2>
             <div>
               <p className="leading-7 text-zinc-800">Technologies from my professional work across frontend, backend, testing, and delivery.</p>

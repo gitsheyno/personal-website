@@ -60,8 +60,9 @@ export function ProjectCard({ project, theme = "dark", showImage = true, number 
         >
           <Image
             src={project.img}
-            alt={project.imageAlt ?? `${project.description.name} project preview`}
+            alt={project.imageAlt}
             fill
+            loading="lazy"
             sizes="(max-width: 768px) calc(100vw - 2.5rem), 240px"
             quality={80}
             className={cn(project.imageFit === "contain" ? "object-contain" : "object-cover", "transition-transform duration-300 hover:scale-[1.025] motion-reduce:transition-none")}

@@ -15,6 +15,7 @@ export interface HeaderIdentity {
   socialLinks: {
     github?: string;
     linkedin?: string;
+    xing?: string;
     email?: string;
   };
 }

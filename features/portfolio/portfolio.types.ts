@@ -36,7 +36,7 @@ export interface PortfolioItem {
   id: string;
   featured?: boolean;
   img: string;
-  imageAlt?: string;
+  imageAlt: string;
   imageFit?: "cover" | "contain";
   socialImage?: {
     url: string;

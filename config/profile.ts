@@ -12,6 +12,7 @@ export const profile = {
   socialLinks: {
     github: "https://github.com/gitsheyno",
     linkedin: "https://de.linkedin.com/in/shayan-heidary",
+    xing: "https://www.xing.com/profile/Shayan_Heidary",
     email: "mailto:hdrydeveloper@gmail.com",
   },
 } as const;
