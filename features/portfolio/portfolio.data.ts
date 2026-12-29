@@ -49,11 +49,10 @@ export const portfolioData: PortfolioItem[] = [
           "Designed centralized SEO settings with route-specific titles, descriptions, canonical URLs, and indexing rules. Public metadata appears in generated HTML; private pages use noindex, nofollow.",
           "Contributed to the Posterhaus CI/CD pipeline and release process.",
         ],
-        evidence: "118 non-merge commits on main from August through December 2026.",
       },
       seoTitle: "Posterhaus | Custom Poster Printing",
       seoDescription:
-        "Case study of a React and TypeScript poster storefront: file analysis, guest drafts, promotion codes, checkout, SSG, SEO, and online payment.",
+        "Case study of a React and TypeScript poster storefront: file analysis, guest drafts, promotion codes, checkout, SSG, SEO, and online or invoice payment.",
       architectureSeoTitle: "Posterhaus Frontend Architecture",
       architectureSeoDescription:
         "Posterhaus connects React pages, Redux feature slices, workflow services, API integration, and guest drafts in its frontend architecture.",
@@ -63,31 +62,6 @@ export const portfolioData: PortfolioItem[] = [
           title: "A design-led poster shop",
           paragraphs: [
             "Posterhaus is the customer-facing shop for artwork, photos, and illustrations printed as posters.",
-          ],
-          bullets: [
-            "Its interface is designed around the visual design workflow, while the shared Service API supplies product rules, saved orders, pricing, and payment state.",
-            "The backend also supports Plothaus and the Management Panel.",
-          ],
-        },
-        {
-          id: "problem",
-          title: "The artwork ordering challenge",
-          paragraphs: [
-            "A poster design deserves a print that looks as considered as the artwork itself.",
-          ],
-          bullets: [
-            "Posterhaus gives designers and creators a simple path from idea to finished poster: upload the design, choose the print configuration, pay online, and have the posters delivered.",
-          ],
-        },
-        {
-          id: "platform",
-          title: "From artwork to checkout",
-          paragraphs: [
-            "Customers upload their artwork, review the file, choose poster options, and check the price before paying online.",
-          ],
-          bullets: [
-            "Guests can start with a browser draft and transfer their files after signing in.",
-            "The order detail shows the latest status through delivery and, when available, an invoice preview or download.",
           ],
         },
         {
@@ -164,12 +138,13 @@ export const portfolioData: PortfolioItem[] = [
         },
         {
           id: "checkout-flow",
-          title: "Online payment and order result",
+          title: "Online and invoice payment",
           paragraphs: [
-            "The current Posterhaus checkout offers online payment through Mollie.",
+            "Posterhaus offers online payment through Mollie and pay by invoice for eligible accounts.",
           ],
           bullets: [
-            "The API validates the order and creates the payment; after the customer returns, Posterhaus reads the current order from the backend to show the recorded result.",
+            "The API validates the order and records the selected payment path. For online payment, it creates the Mollie payment; after the customer returns, Posterhaus reads the current order from the backend to show the recorded result.",
+            "For invoice payment, the API checks account approval and the invoice limit before accepting the order.",
           ],
         },
         {
@@ -186,7 +161,7 @@ export const portfolioData: PortfolioItem[] = [
           id: "result",
           title: "From artwork to placed order",
           paragraphs: [
-            "Posterhaus connects artwork analysis, poster options, guest draft transfer, and online checkout to a saved backend order.",
+            "Posterhaus connects artwork analysis, poster options, guest draft transfer, and online or invoice checkout to a saved backend order.",
           ],
           bullets: [
             "The order detail continues to show backend state and makes the invoice available when it has been issued.",
@@ -232,7 +207,6 @@ export const portfolioData: PortfolioItem[] = [
           "Implemented a central permission policy for routes and actions. The shared API client handles expired sessions, and logout removes cached staff data.",
           "Contributed to the Management Panel CI/CD pipeline and release process.",
         ],
-        evidence: "51 non-merge commits on main.",
       },
       seoTitle: "Management Panel | Print Shop Operations",
       seoDescription:
@@ -541,7 +515,7 @@ export const portfolioData: PortfolioItem[] = [
           bullets: [
             "For online checkout, a webhook checks payment state with Mollie, resolves the shop from payment metadata and the stored order, and ignores stale or duplicate transitions.",
             "Invoice checkout checks account approval and limits.",
-            "Plothaus exposes online, invoice, and special-order paths; Posterhaus currently exposes online checkout.",
+            "Plothaus exposes online, invoice, and special-order paths; Posterhaus exposes online and invoice checkout.",
           ],
         },
         {
@@ -562,7 +536,7 @@ export const portfolioData: PortfolioItem[] = [
           id: "invoice-request-flow",
           title: "Pay-by-invoice across the apps",
           paragraphs: [
-            "The invoice-payment workflow connects Plothaus, the Management Panel, and Service API.",
+            "The invoice-payment workflow connects Plothaus, Posterhaus, the Management Panel, and Service API.",
           ],
           bullets: [
             "Shop request: A Plothaus company customer requests invoice payment during registration or from My Services. The API records the request on that shop’s customer account.",
@@ -668,27 +642,6 @@ export const portfolioData: PortfolioItem[] = [
           ],
         },
         {
-          id: "problem",
-          title: "The plan ordering challenge",
-          paragraphs: [
-            "Printing large architectural plans should be as straightforward as preparing them.",
-          ],
-          bullets: [
-            "Plothaus gives architects and planning teams one clear path: upload the plan, choose the right print configuration, pay online or by invoice, and get the finished prints delivered.",
-          ],
-        },
-        {
-          id: "platform",
-          title: "From plan upload to checkout",
-          paragraphs: [
-            "Customers upload and review their plans, choose print options, review the order, and select online or invoice payment.",
-          ],
-          bullets: [
-            "They can then track the order through delivery.",
-            "Registered customers can also manage their profile, addresses, and previous orders.",
-          ],
-        },
-        {
           id: "architecture",
           title: "Frontend architecture",
           diagram: "plothaus-architecture",
@@ -757,7 +710,7 @@ export const portfolioData: PortfolioItem[] = [
           ],
           bullets: [
             "Plothaus confirms the order details with the API, then offers online payment, pay by invoice for eligible accounts, or a special order for manual review.",
-            "The backend validates and records the chosen path; Mollie hosts online payment.",
+            "The backend validates and records the chosen path; Mollie hosts online payment, while invoice checkout checks account approval and the invoice limit.",
             "After the customer returns from payment, the result page fetches the latest order from the API.",
             "It uses that persisted state rather than treating a return URL as proof that payment succeeded.",
           ],

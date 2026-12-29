@@ -102,9 +102,6 @@ export default async function ArtifactPage({ params }: ArtifactPageProps) {
                             <li key={bullet} className="list-disc pl-1">{bullet}</li>
                           ))}
                         </ul>
-                        {project.caseStudy.ownership.evidence && (
-                          <p className="mt-5 text-sm leading-6 text-site-white/70">{project.caseStudy.ownership.evidence}</p>
-                        )}
                       </div>
                     )}
                     <div>

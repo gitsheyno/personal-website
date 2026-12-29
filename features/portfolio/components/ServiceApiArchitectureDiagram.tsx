@@ -23,7 +23,7 @@ export function ServiceApiArchitectureDiagram() {
             Guest drafts begin in the browser. The backend flow starts when an authenticated order is created or reused. File transfer handles repeat attempts and conflicts before checkout. The API validates addresses and prices before payment, while staff actions drive production and invoice creation.
           </p>
           <p>
-            The API supports online, invoice, and special-order methods. Plothaus exposes all three; Posterhaus currently exposes online checkout. The backend stores invoice payloads and audit events, while the frontend renders PDFs.
+            The API supports online, invoice, and special-order methods. Plothaus exposes all three; Posterhaus exposes online and invoice checkout. The backend stores invoice payloads and audit events, while the frontend renders PDFs.
           </p>
         </div>
       </section>

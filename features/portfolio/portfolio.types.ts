@@ -24,7 +24,6 @@ export interface ArtifactCaseStudy {
   ownership?: {
     summary: string;
     bullets: string[];
-    evidence?: string;
   };
   seoTitle: string;
   seoDescription: string;
