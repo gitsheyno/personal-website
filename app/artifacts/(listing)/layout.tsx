@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import { JsonLd } from "@/components/seo/StructuredData";
-import { SiteHeader } from "@/features/header";
-import { PortfolioSection, portfolioData } from "@/features/portfolio";
+import { portfolioData } from "@/features/portfolio";
+import { serializeJsonLd } from "@/lib/json-ld";
 
 const title = `Artifacts | ${siteConfig.name}`;
 const description = `Explore ${siteConfig.name}'s case studies across print storefronts, a shared commerce API, KNIME analytics and UI components, and internal logistics tools.`;
@@ -49,14 +48,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ArtifactsPage() {
+export default function ArtifactsListingLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <SiteHeader />
-      <main className="min-h-svh bg-site-white">
-        <PortfolioSection />
-      </main>
-      <JsonLd data={artifactsSchema} />
+      {children}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(artifactsSchema) }}
+      />
     </>
   );
 }

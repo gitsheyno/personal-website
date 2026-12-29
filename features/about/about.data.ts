@@ -7,7 +7,7 @@ const experienceSummaries: Record<string, string> = {
   pickshare:
     "I owned the tour assignment workflows for drivers and stakeholders, improving how deliveries were coordinated. I also shaped the frontend design system with reusable components and built booking workflows and delivery-performance dashboards for operations teams.",
   knime:
-    "I evolved an open-source Vue.js component library published on npm, taking components through implementation, documentation, and testing. I also developed the core interface for a SaaS analytics product and added automated tests to its release pipeline.",
+    "I evolved a shared Vue.js component library published on npm, taking components through implementation, documentation, and testing. I also developed the core interface for a SaaS analytics product and added automated tests to its release pipeline.",
   "programmers-house":
     "I delivered React and Node.js applications from customer requirements through release, designing accessible frontends and REST APIs. I built reusable UI patterns, added automated tests, and developed real-time features that kept availability and status updates in sync.",
 };
@@ -22,7 +22,7 @@ export const aboutContent = {
   openRoles: profile.openRoles,
   intro: [
     `I’m ${profile.name}, a software engineer based in ${profile.location}. I currently work at ${profile.currentCompany}, building software for digital print services.`,
-    "Since 2020, I’ve worked across e-commerce, logistics, analytics, and open-source tooling. My work spans customer-facing products, internal operations tools, and reusable components that help teams ship consistently.",
+    "Since 2020, I’ve worked across e-commerce, logistics, analytics, and shared UI tooling. My work spans customer-facing products, internal operations tools, and reusable components that help teams ship consistently.",
     "I use AI agents to handle repetitive work and improve delivery. I make the architecture and implementation decisions, review every change, and write or refine code myself when needed. I take responsibility for everything I ship and keep learning how to work with agents more effectively.",
   ],
   experience: experiences.map((experience) => ({
@@ -35,7 +35,4 @@ export const aboutContent = {
   technologies: Array.from(
     new Set(experiences.flatMap((experience) => experience.technologies)),
   ),
-  openSource:
-    "At KNIME, I owned and evolved an open-source Vue.js component library published on npm, building accessible components with Storybook documentation and visual testing.",
-  socialLinks: profile.socialLinks,
 } as const;

@@ -1,1 +1,1 @@
-export { AboutPageView } from "./components/AboutPageView";
+export { aboutContent } from "./about.data";

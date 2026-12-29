@@ -3,8 +3,9 @@ import localFont from "next/font/local";
 import "@/app/globals.css";
 import { SiteBackground } from "@/components/layout/SiteBackground";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { StructuredData } from "@/components/seo/StructuredData";
 import { siteConfig } from "@/config/site";
+import { profile } from "@/config/profile";
+import { serializeJsonLd } from "@/lib/json-ld";
 
 const isPreview = process.env.VERCEL_ENV === "preview";
 
@@ -13,6 +14,51 @@ const inter = localFont({
   weight: "100 900",
   display: "swap",
 });
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${siteConfig.url}/#person`,
+  url: siteConfig.url,
+  name: siteConfig.name,
+  description: siteConfig.description,
+  image: `${siteConfig.url}${siteConfig.socialImage.url}`,
+  jobTitle: profile.currentRole,
+  worksFor: {
+    "@type": "Organization",
+    name: profile.currentCompany,
+  },
+  alumniOf: {
+    "@type": "Organization",
+    name: profile.education.institution,
+  },
+  knowsLanguage: profile.languages.map((language) => language.name),
+  sameAs: siteConfig.socialLinks,
+  knowsAbout: [
+    "Software Engineering",
+    "Full-Stack Development",
+    "Frontend Engineering",
+    "E-commerce",
+    "API Development",
+    "UI Component Libraries",
+    "Analytics Interfaces",
+    "TypeScript",
+    "React",
+    "Vue.js",
+    "Node.js",
+  ],
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${siteConfig.url}/#website`,
+  url: siteConfig.url,
+  name: `${siteConfig.name} Portfolio`,
+  description: siteConfig.description,
+  inLanguage: "en",
+  author: { "@id": `${siteConfig.url}/#person` },
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -23,26 +69,8 @@ export const metadata: Metadata = {
   creator: siteConfig.name,
   publisher: siteConfig.name,
   category: "technology",
-  alternates: {
-    canonical: "/",
-  },
   icons: {
     icon: "/icon.ico",
-  },
-  openGraph: {
-    type: "website",
-    locale: siteConfig.locale,
-    url: "/",
-    siteName: `${siteConfig.name} Portfolio`,
-    title: siteConfig.title,
-    description: siteConfig.description,
-    images: [siteConfig.socialImage],
-  },
-  twitter: {
-    card: "summary",
-    title: siteConfig.title,
-    description: siteConfig.description,
-    images: [siteConfig.socialImage.url],
   },
   robots: {
     index: !isPreview,
@@ -71,7 +99,10 @@ export default function RootLayout({
         <SiteBackground />
         {children}
         <SiteFooter />
-        <StructuredData />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd([personSchema, websiteSchema]) }}
+        />
       </body>
     </html>
   );

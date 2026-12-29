@@ -5,15 +5,16 @@ coding agents and contributors modifying this portfolio.
 
 ## Project overview
 
-This is a single-page portfolio built with Next.js 16 App Router, React 19,
+This is a portfolio built with Next.js 16 App Router, React 19,
 strict TypeScript, and Tailwind CSS 3. Content is data-driven, images are served
 through `next/image`, and the contact form sends mail through a Resend server
 action.
 
 Start with these files:
 
-- `app/page.tsx` composes the homepage.
-- `features/index.ts` exposes homepage features.
+- `app/(home)/page.tsx` composes the homepage.
+- `app/layout.tsx` owns shared chrome and SEO; each route layout owns page-specific SEO.
+- `features/hero/index.ts` exposes the homepage hero.
 - `config/profile.ts` is the canonical source for identity and contact data.
 - `config/site.ts` owns site-wide SEO configuration.
 - `app/globals.css` and `tailwind.config.mjs` own global styling.
@@ -32,8 +33,8 @@ features/<feature>/
   index.ts                 Minimal public exports
 ```
 
-Current features are `contact`, `experience`, `header`, `hero`, `portfolio`,
-and `skills`.
+Current features are `about`, `contact`, `experience`, `header`, `hero`,
+`portfolio`, `recommendations`, and `skills`.
 
 Follow these dependency rules:
 
@@ -43,8 +44,8 @@ Follow these dependency rules:
 - Expose feature entry points through the feature's `index.ts`.
 - Put low-level reusable controls in `components/ui`.
 - Put cross-feature composition primitives in `components/shared`.
-- Keep app-wide visual chrome in `components/layout` and SEO rendering in
-  `components/seo`.
+- Keep app-wide visual chrome in `components/layout`. Put route-specific SEO
+  metadata and structured data in that route's `layout.tsx`.
 - Keep domain types beside the feature that owns them. Do not add a catch-all
   root type file.
 - Do not duplicate personal details across features; derive them from

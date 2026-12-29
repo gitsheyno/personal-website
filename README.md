@@ -58,4 +58,5 @@ types close to the code that owns them.
 
 Copy `.env.example` to `.env` and provide the required values. The contact form
 uses `API_KEY` for Resend, while `NEXT_PUBLIC_SITE_URL` and
-`GOOGLE_SITE_VERIFICATION` customize SEO metadata when supplied.
+`GOOGLE_SITE_VERIFICATION` customize SEO metadata when supplied. Set
+`LINKEDIN_ACCESS_TOKEN` to fetch recommendations on the home and About pages.
