@@ -4,7 +4,7 @@ import { AboutPageView } from "@/features/about";
 import { SiteHeader } from "@/features/header";
 
 const title = `About | ${siteConfig.name}`;
-const description = `Learn about ${siteConfig.name}, a software engineer in Bochum with experience in e-commerce, logistics, analytics, and open-source software.`;
+const description = `Learn about ${siteConfig.name}, a software engineer in Bochum working across e-commerce storefronts, TypeScript APIs, shared packages, logistics, and analytics.`;
 
 export const metadata: Metadata = {
   title,

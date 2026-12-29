@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { siteConfig } from "@/config/site";
+import { JsonLd } from "@/components/seo/StructuredData";
 import { SiteHeader } from "@/features/header";
 import { ArtifactHandoffs, portfolioData } from "@/features/portfolio";
 
@@ -24,8 +25,9 @@ export async function generateMetadata({ params }: ArtifactPageProps): Promise<M
 
   const title = project.caseStudy
     ? `${project.caseStudy.seoTitle} | ${siteConfig.name}`
-    : `${project.description.name} | Artifacts | ${siteConfig.name}`;
-  const description = project.caseStudy?.seoDescription ?? project.description.title;
+    : `${project.description.name} | ${siteConfig.name}`;
+  const description = project.caseStudy?.seoDescription
+    ?? `Explore ${project.description.name}, ${project.description.title.toLowerCase()}, in ${siteConfig.name}'s software engineering portfolio.`;
   const url = `/artifacts/${project.id}`;
   const image = project.socialImage ?? siteConfig.socialImage;
 
@@ -43,7 +45,7 @@ export async function generateMetadata({ params }: ArtifactPageProps): Promise<M
       images: [image],
     },
     twitter: {
-      card: "summary_large_image",
+      card: project.socialImage ? "summary_large_image" : "summary",
       title,
       description,
       images: [image.url],
@@ -91,6 +93,20 @@ export default async function ArtifactPage({ params }: ArtifactPageProps) {
                       <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#d6b678]">Role</h2>
                       <p className="mt-2 leading-7 text-site-white">{project.caseStudy.role}</p>
                     </div>
+                    {project.caseStudy.ownership && (
+                      <div className="md:col-span-2">
+                        <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#d6b678]">My ownership</h2>
+                        <p className="mt-3 max-w-4xl leading-7 text-site-white">{project.caseStudy.ownership.summary}</p>
+                        <ul className="mt-5 grid gap-x-10 gap-y-3 pl-5 text-sm leading-6 text-site-white/90 marker:text-[#d6b678] sm:grid-cols-2 sm:text-base">
+                          {project.caseStudy.ownership.bullets.map((bullet) => (
+                            <li key={bullet} className="list-disc pl-1">{bullet}</li>
+                          ))}
+                        </ul>
+                        {project.caseStudy.ownership.evidence && (
+                          <p className="mt-5 text-sm leading-6 text-site-white/70">{project.caseStudy.ownership.evidence}</p>
+                        )}
+                      </div>
+                    )}
                     <div>
                       <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#d6b678]">Stack</h2>
                       <p className="mt-2 leading-7 text-site-white">{project.technologies.join(", ")}</p>
@@ -147,6 +163,13 @@ export default async function ArtifactPage({ params }: ArtifactPageProps) {
                         {section.paragraphs.map((paragraph) => (
                           <p key={paragraph}>{paragraph}</p>
                         ))}
+                        {section.bullets && (
+                          <ul className="list-disc space-y-2 pl-6 marker:text-site-red">
+                            {section.bullets.map((bullet) => (
+                              <li key={bullet} className="pl-1">{bullet}</li>
+                            ))}
+                          </ul>
+                        )}
                       </div>
                       {section.diagram && (
                         <Link
@@ -205,6 +228,21 @@ export default async function ArtifactPage({ params }: ArtifactPageProps) {
           </div>
         </article>
       </main>
+      {project.caseStudy && (
+        <JsonLd data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "@id": `${siteConfig.url}/artifacts/${project.id}#article`,
+          headline: project.caseStudy.seoTitle,
+          description: project.caseStudy.seoDescription,
+          url: `${siteConfig.url}/artifacts/${project.id}`,
+          mainEntityOfPage: `${siteConfig.url}/artifacts/${project.id}`,
+          image: `${siteConfig.url}${project.img}`,
+          author: { "@id": `${siteConfig.url}/#person` },
+          isPartOf: { "@id": `${siteConfig.url}/#website` },
+          inLanguage: "en",
+        }} />
+      )}
     </>
   );
 }

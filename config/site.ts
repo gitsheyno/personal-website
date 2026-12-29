@@ -4,9 +4,9 @@ const fallbackSiteUrl = "https://sheyno.vercel.app";
 
 export const siteConfig = {
   name: profile.name,
-  title: `Software Engineer | Full-Stack Engineer | Frontend Engineer — ${profile.name}`,
+  title: `${profile.name} | Software Engineer in Bochum`,
   description:
-    `${profile.name} is a Software Engineer in Bochum, Germany, building full-stack and frontend software for e-commerce, logistics, and data-intensive applications.`,
+    `${profile.name} is a software engineer in Bochum building React storefronts, TypeScript APIs, and shared UI packages for digital commerce.`,
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? fallbackSiteUrl).replace(/\/$/, ""),
   locale: "en_US",
   socialImage: {
@@ -21,12 +21,13 @@ export const siteConfig = {
     "Full-Stack Engineer",
     "Frontend Engineer",
     "Software Engineer Bochum",
-    "E-commerce Software",
-    "Logistics Software",
-    "Data-Intensive Applications",
+    "E-commerce Development",
+    "API Development",
+    "React Component Library",
     "TypeScript",
-    "Next.js",
     "React",
+    "Node.js",
+    "Next.js",
   ],
   socialLinks: [
     profile.socialLinks.github,

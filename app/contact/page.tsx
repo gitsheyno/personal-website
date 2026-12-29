@@ -4,7 +4,7 @@ import { ContactIntro, ContactSection } from "@/features/contact";
 import { SiteHeader } from "@/features/header";
 
 const title = `Contact | ${siteConfig.name}`;
-const description = `Contact ${siteConfig.name} about software engineering, full-stack development, or frontend work.`;
+const description = `Contact ${siteConfig.name} about software engineering roles, React and TypeScript development, or full-stack projects.`;
 
 export const metadata: Metadata = {
   title,

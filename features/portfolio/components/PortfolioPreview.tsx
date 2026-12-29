@@ -3,16 +3,6 @@ import Link from "next/link";
 import { portfolioData } from "../portfolio.data";
 import { ProjectCard } from "./ProjectCard";
 
-const featuredProjectIds = new Set([
-  "plothaus",
-  "posterhaus",
-  "druckhaus-service-api",
-  "druckhaus-management-panel",
-  "druckhaus",
-  "pickshare-logistics-tools",
-  "knime",
-]);
-
 export function PortfolioPreview() {
   return (
     <section id="works" className="scroll-mt-24 border-t border-site-navy/10 bg-site-white px-5 py-20 text-zinc-950 sm:px-6 md:px-8 md:py-28">
@@ -34,10 +24,10 @@ export function PortfolioPreview() {
           </Link>
         </div>
         <p className="mt-5 max-w-2xl text-base leading-7 text-zinc-700">
-          Online shops, print services, backend systems, logistics tools, and analytics work.
+          A customer storefront, an operations app, and the backend that connects them.
         </p>
         <div className="mt-10 border-t border-site-navy/20">
-          {portfolioData.filter((project) => featuredProjectIds.has(project.id)).map((project) => (
+          {portfolioData.filter((project) => project.featured).map((project) => (
             <ProjectCard key={project.id} project={project} theme="light" />
           ))}
         </div>

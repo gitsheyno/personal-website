@@ -1,37 +1,31 @@
 import { siteConfig } from "@/config/site";
 import { profile } from "@/config/profile";
 
-const profilePageSchema = {
+const personSchema = {
   "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "@id": `${siteConfig.url}/#profile`,
+  "@type": "Person",
+  "@id": `${siteConfig.url}/#person`,
   url: siteConfig.url,
-  name: siteConfig.title,
+  name: siteConfig.name,
   description: siteConfig.description,
-  mainEntity: {
-    "@type": "Person",
-    "@id": `${siteConfig.url}/#person`,
-    name: siteConfig.name,
-    url: siteConfig.url,
-    jobTitle: "Software Engineer",
-    worksFor: {
-      "@type": "Organization",
-      name: profile.currentCompany,
-    },
-    sameAs: siteConfig.socialLinks,
-    knowsAbout: [
-      "Software Engineering",
-      "Full-Stack Development",
-      "Frontend Engineering",
-      "E-commerce",
-      "Logistics Software",
-      "Data-Intensive Applications",
-      "TypeScript",
-      "Next.js",
-      "React",
-      "Web Performance",
-    ],
+  image: `${siteConfig.url}${siteConfig.socialImage.url}`,
+  jobTitle: profile.currentRole,
+  worksFor: {
+    "@type": "Organization",
+    name: profile.currentCompany,
   },
+  sameAs: siteConfig.socialLinks,
+  knowsAbout: [
+    "Software Engineering",
+    "Full-Stack Development",
+    "Frontend Engineering",
+    "E-commerce",
+    "API Development",
+    "React Component Libraries",
+    "TypeScript",
+    "React",
+    "Node.js",
+  ],
 };
 
 const websiteSchema = {
@@ -48,11 +42,15 @@ const websiteSchema = {
 };
 
 export function StructuredData() {
+  return <JsonLd data={[personSchema, websiteSchema]} />;
+}
+
+export function JsonLd({ data }: { data: Record<string, unknown> | Record<string, unknown>[] }) {
   return (
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify([profilePageSchema, websiteSchema]).replace(
+        __html: JSON.stringify(data).replace(
           /</g,
           "\\u003c"
         ),

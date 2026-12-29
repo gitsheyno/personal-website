@@ -5,6 +5,8 @@ import { SiteBackground } from "@/components/layout/SiteBackground";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { siteConfig } from "@/config/site";
 
+const isPreview = process.env.VERCEL_ENV === "preview";
+
 const inter = localFont({
   src: "./fonts/inter-latin.woff2",
   weight: "100 900",
@@ -42,11 +44,11 @@ export const metadata: Metadata = {
     images: [siteConfig.socialImage.url],
   },
   robots: {
-    index: true,
-    follow: true,
+    index: !isPreview,
+    follow: !isPreview,
     googleBot: {
-      index: true,
-      follow: true,
+      index: !isPreview,
+      follow: !isPreview,
       "max-image-preview": "large",
       "max-snippet": -1,
       "max-video-preview": -1,

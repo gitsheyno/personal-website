@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { siteConfig } from "@/config/site";
+import { JsonLd } from "@/components/seo/StructuredData";
 import { SiteHeader } from "@/features/header";
 import {
   ManagementPanelArchitectureDiagram,
@@ -49,7 +50,7 @@ export async function generateMetadata({ params }: ArchitecturePageProps): Promi
       images: [image],
     },
     twitter: {
-      card: "summary_large_image",
+      card: project.socialImage ? "summary_large_image" : "summary",
       title,
       description,
       images: [image.url],
@@ -94,6 +95,19 @@ export default async function ArchitecturePage({ params }: ArchitecturePageProps
           )}
         </article>
       </main>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": `${siteConfig.url}/artifacts/${project.id}/architecture#article`,
+        headline: project.caseStudy?.architectureSeoTitle ?? `${project.description.name} Architecture`,
+        description: project.caseStudy?.architectureSeoDescription ?? architecture.paragraphs[0],
+        url: `${siteConfig.url}/artifacts/${project.id}/architecture`,
+        mainEntityOfPage: `${siteConfig.url}/artifacts/${project.id}/architecture`,
+        image: `${siteConfig.url}${project.img}`,
+        author: { "@id": `${siteConfig.url}/#person` },
+        isPartOf: { "@id": `${siteConfig.url}/#website` },
+        inLanguage: "en",
+      }} />
     </>
   );
 }

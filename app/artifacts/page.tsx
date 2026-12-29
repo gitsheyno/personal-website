@@ -1,10 +1,32 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
+import { JsonLd } from "@/components/seo/StructuredData";
 import { SiteHeader } from "@/features/header";
-import { PortfolioSection } from "@/features/portfolio";
+import { PortfolioSection, portfolioData } from "@/features/portfolio";
 
 const title = `Artifacts | ${siteConfig.name}`;
-const description = `Explore ${siteConfig.name}'s software engineering case studies, including Plothaus, Posterhaus, Service API, and their architecture and ordering workflows.`;
+const description = `Explore ${siteConfig.name}'s work on Posterhaus, the Druckhaus Management Panel, Service API, Plothaus, and shared React and TypeScript packages.`;
+const url = `${siteConfig.url}/artifacts`;
+
+const artifactsSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${url}#collection`,
+  url,
+  name: title,
+  description,
+  isPartOf: { "@id": `${siteConfig.url}/#website` },
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: portfolioData.length,
+    itemListElement: portfolioData.map((project, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: project.description.name,
+      url: `${url}/${project.id}`,
+    })),
+  },
+};
 
 export const metadata: Metadata = {
   title,
@@ -34,6 +56,7 @@ export default function ArtifactsPage() {
       <main className="min-h-svh bg-site-white">
         <PortfolioSection />
       </main>
+      <JsonLd data={artifactsSchema} />
     </>
   );
 }
