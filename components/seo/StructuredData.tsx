@@ -14,6 +14,11 @@ const personSchema = {
     "@type": "Organization",
     name: profile.currentCompany,
   },
+  alumniOf: {
+    "@type": "Organization",
+    name: profile.education.institution,
+  },
+  knowsLanguage: profile.languages.map((language) => language.name),
   sameAs: siteConfig.socialLinks,
   knowsAbout: [
     "Software Engineering",
@@ -21,9 +26,11 @@ const personSchema = {
     "Frontend Engineering",
     "E-commerce",
     "API Development",
-    "React Component Libraries",
+    "UI Component Libraries",
+    "Analytics Interfaces",
     "TypeScript",
     "React",
+    "Vue.js",
     "Node.js",
   ],
 };

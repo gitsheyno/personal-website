@@ -1,5 +1,8 @@
 import type { PortfolioItem } from "./portfolio.types";
 
+const knimeComponentUrl = (name: string) =>
+  `https://knime.github.io/webapps-common/?q=${encodeURIComponent(name)}`;
+
 export const portfolioData: PortfolioItem[] = [
   {
     id: "posterhaus",
@@ -943,29 +946,125 @@ export const portfolioData: PortfolioItem[] = [
     id: "pickshare-logistics-tools",
     description: {
       name: "Pickshare Logistics Tools (Internal)",
-      title: "Booking workflows and delivery-performance dashboards",
+      title: "Internal booking, tour assignment, and delivery-performance tools",
     },
     img: "/pickshare.jpeg",
     imageAlt: "Pickshare logo",
     imageFit: "contain",
+    typeLabel: "Internal work · Pickshare closed",
     technologies: ["React", "Next.js", "TypeScript", "Node.js", "Recharts", "REST APIs"],
     links: {},
     category: "web-app",
+    caseStudy: {
+      introduction:
+        "Pickshare was a Dortmund-based last-mile logistics company with two platforms: one for parcel recipients and one for business delivery operations. Mobile apps supported recipients and delivery drivers.",
+      statusNote: "Pickshare entered insolvency and closed its operations in December 2025.",
+      role: "Software Engineer",
+      ownership: {
+        bullets: [
+          "Designed and built a multi-slot logistics booking system with React, TypeScript, and Node.js REST APIs, working with the CTO and designers to simplify scheduling.",
+          "Owned the partner portal's tour assignment redesign, replacing individual assignments with group assignment and fixing a race condition; this improved operational productivity by 20%.",
+          "Improved delivery success rates by 10% in three weeks by enabling customer-approved delivery to a neighbor and photo-based proof of delivery for drivers, with photos uploaded to object storage.",
+          "Introduced delivery-trust KPIs and built interactive admin dashboards with React, Next.js, and Recharts to make delivery performance easier to monitor.",
+          "Designed a reusable, testable React table component system for the internal admin platform, standardizing table behavior and improving performance.",
+        ],
+      },
+      seoTitle: "Pickshare | Internal Logistics Tools",
+      seoDescription:
+        "Case study of internal booking, tour assignment, and delivery dashboards built at Pickshare, a last-mile logistics company that closed operations in 2025.",
+      sections: [],
+    },
   },
   {
     id: "knime",
     description: {
       name: "KNIME",
-      title: "Open-source analytics platform",
+      title: "KNIME is a platform for building, sharing, and running visual data and AI workflows.",
     },
     img: "/knime.webp",
     imageAlt: "Analytics charts and dashboards displayed on a laptop screen",
-    technologies: ["Vue.js", "Nuxt 3", "TypeScript", "SCSS"],
+    technologies: ["Vue.js", "Nuxt 3", "TypeScript", "SCSS", "Java", "Vitest", "Playwright", "Storybook"],
     links: {
       demo: "https://www.knime.com/downloads",
-      source: "https://github.com/orgs/knime/repositories",
+      demoLabel: "Explore KNIME",
     },
     category: "web-app",
+    caseStudy: {
+      introduction:
+        "On KNIME's core team, I worked on the open-source analytics product and a shared Vue.js UI library that was open source at the time.",
+      role: "Software Engineer, core team",
+      ownership: {
+        summary:
+          "I owned work across the analytics interface and shared component library, from reusable UI and file workflows to monorepo migration, code quality, and testing.",
+        bullets: [
+          "Built and evolved Vue.js components in the shared UI library, which was open source at the time, with live examples, tests, and visual documentation.",
+          "Developed the core UI for the analytics product with Vue.js and TypeScript, improving usability and design consistency.",
+          "Built a reusable multi-file upload component and extended Java backend services to support dynamic configuration.",
+          "Led the migration of KNIME packages into a monorepo and modernized Vue components from the Options API to the Composition API with TypeScript.",
+          "Used SonarQube findings to remove duplicated code and bring reported code duplication below 1%.",
+          "Integrated Vitest unit and component tests and Playwright end-to-end checks into CI pipelines.",
+          "Reviewed code and participated in Scrum meetings with the team to plan, refine, and deliver product work.",
+        ],
+      },
+      seoTitle: "KNIME | Vue.js UI Components and Analytics",
+      seoDescription:
+        "Case study of my KNIME work: Vue.js components with live demos, analytics UI, monorepo migration, and code quality improvements.",
+      sections: [
+        {
+          id: "components-built",
+          title: "Components I built",
+          paragraphs: [
+            "These live examples show the progress, feedback, form, and selection components I built for the shared UI library.",
+            "The library codebase is now commercial and no longer open source, but its interactive component explorer remains available.",
+          ],
+          componentShowcase: {
+            browseUrl: "https://knime.github.io/webapps-common/?tab=forms",
+            groups: [
+              {
+                id: "progress-feedback",
+                title: "Progress and feedback",
+                items: [
+                  { name: "ProgressBar", href: knimeComponentUrl("ProgressBar"), description: "Shows how far a task has progressed." },
+                  { name: "ProgressItem", href: knimeComponentUrl("ProgressItem"), description: "Shows the status of one task in a progress list." },
+                  { name: "InlineMessage", href: knimeComponentUrl("InlineMessage"), description: "Places contextual feedback beside related content." },
+                  { name: "Pill", href: knimeComponentUrl("Pill"), description: "Displays a compact status or category label." },
+                  { name: "DownloadProgressPanel", href: knimeComponentUrl("DownloadProgressPanel"), description: "Groups download tasks with their progress and status." },
+                ],
+              },
+              {
+                id: "search-forms",
+                title: "Search and form choices",
+                items: [
+                  { name: "SearchInput", href: knimeComponentUrl("SearchInput"), description: "Lets users search or filter visible options." },
+                  { name: "Checkbox", href: knimeComponentUrl("Checkbox"), description: "Toggles a single choice on or off." },
+                  { name: "Checkboxes", href: knimeComponentUrl("Checkboxes"), description: "Presents several independent choices." },
+                  { name: "SearchableCheckboxes", href: knimeComponentUrl("SearchableCheckboxes"), description: "Filters a checkbox group to find choices quickly." },
+                ],
+              },
+              {
+                id: "single-selection",
+                title: "Single selection",
+                items: [
+                  { name: "ComboBox", href: knimeComponentUrl("ComboBox"), description: "Combines text entry with suggested choices." },
+                  { name: "ListBox", href: knimeComponentUrl("ListBox"), description: "Shows selectable options in a visible list." },
+                  { name: "Dropdown", href: knimeComponentUrl("Dropdown"), description: "Opens a menu for choosing one option." },
+                ],
+              },
+              {
+                id: "lists-multiselection",
+                title: "Lists and multiple selection",
+                items: [
+                  { name: "Multiselect", href: knimeComponentUrl("Multiselect"), description: "Lets users choose more than one option." },
+                  { name: "MultiselectListBox", href: knimeComponentUrl("MultiselectListBox"), description: "Selects several items from a list box." },
+                  { name: "SearchableList", href: knimeComponentUrl("SearchableList"), description: "Filters a list of options as users type." },
+                  { name: "Twinlist", href: knimeComponentUrl("Twinlist"), description: "Moves items between available and selected lists." },
+                ],
+              },
+            ],
+          },
+        },
+      ],
+    },
   },
   {
     id: "low-carb",

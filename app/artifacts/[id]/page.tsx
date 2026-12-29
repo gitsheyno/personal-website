@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import { JsonLd } from "@/components/seo/StructuredData";
 import { SiteHeader } from "@/features/header";
-import { ArtifactHandoffs, portfolioData } from "@/features/portfolio";
+import { ArtifactComponentShowcase, ArtifactHandoffs, portfolioData } from "@/features/portfolio";
 
 interface ArtifactPageProps {
   params: Promise<{ id: string }>;
@@ -88,6 +88,11 @@ export default async function ArtifactPage({ params }: ArtifactPageProps) {
                   <p className="mt-7 max-w-3xl text-base leading-8 text-site-white/90 sm:text-lg">
                     {project.caseStudy.introduction}
                   </p>
+                  {project.caseStudy.statusNote && (
+                    <p className="mt-4 max-w-3xl text-base leading-7 text-[#d6b678]">
+                      <strong>{project.caseStudy.statusNote}</strong>
+                    </p>
+                  )}
                   <div className="mt-9 grid gap-6 border-t border-site-white/30 pt-7 md:grid-cols-2 md:gap-12">
                     <div>
                       <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#d6b678]">Role</h2>
@@ -96,7 +101,9 @@ export default async function ArtifactPage({ params }: ArtifactPageProps) {
                     {project.caseStudy.ownership && (
                       <div className="md:col-span-2">
                         <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#d6b678]">My ownership</h2>
-                        <p className="mt-3 max-w-4xl leading-7 text-site-white">{project.caseStudy.ownership.summary}</p>
+                        {project.caseStudy.ownership.summary && (
+                          <p className="mt-3 max-w-4xl leading-7 text-site-white">{project.caseStudy.ownership.summary}</p>
+                        )}
                         <ul className="mt-5 grid gap-x-10 gap-y-3 pl-5 text-sm leading-6 text-site-white/90 marker:text-[#d6b678] sm:grid-cols-2 sm:text-base">
                           {project.caseStudy.ownership.bullets.map((bullet) => (
                             <li key={bullet} className="list-disc pl-1">{bullet}</li>
@@ -111,16 +118,30 @@ export default async function ArtifactPage({ params }: ArtifactPageProps) {
                   </div>
                 </>
               )}
-              {project.links.demo && (
-                <a
-                  href={project.links.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-8 inline-flex min-h-12 items-center gap-2 bg-site-red px-5 text-sm font-bold text-site-white transition-colors hover:bg-site-white hover:text-site-navy"
-                >
-                  {project.caseStudy ? "View the live product" : "Live project"}
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+              {(project.links.demo || (project.caseStudy && project.links.source)) && (
+                <div className="mt-8 flex flex-wrap gap-3">
+                  {project.links.demo && (
+                    <a
+                      href={project.links.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-12 items-center gap-2 bg-site-red px-5 text-sm font-bold text-site-white transition-colors hover:bg-site-white hover:text-site-navy"
+                    >
+                      {project.links.demoLabel ?? (project.caseStudy ? "View the live product" : "Live project")}
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  )}
+                  {project.caseStudy && project.links.source && (
+                    <a
+                      href={project.links.source}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-12 items-center gap-2 border border-site-white/40 px-5 text-sm font-bold text-site-white transition-colors hover:border-site-white hover:bg-site-white hover:text-site-navy"
+                    >
+                      <Github className="h-4 w-4" aria-hidden="true" /> Source code
+                    </a>
+                  )}
+                </div>
               )}
               {project.relatedProjectIds && (
                 <nav aria-label="Related artifacts" className="mt-8 flex flex-wrap items-center gap-3">
@@ -144,7 +165,10 @@ export default async function ArtifactPage({ params }: ArtifactPageProps) {
             </div>
           </header>
 
-          <div className="bg-site-white px-5 py-14 text-zinc-950 sm:px-6 md:px-8 md:py-20">
+          <div
+            hidden={Boolean(project.caseStudy && project.caseStudy.sections.length === 0)}
+            className="bg-site-white px-5 py-14 text-zinc-950 sm:px-6 md:px-8 md:py-20"
+          >
             <div className="mx-auto max-w-6xl">
               {project.caseStudy ? (
                 <div className="border-t border-site-navy/20">
@@ -179,6 +203,11 @@ export default async function ArtifactPage({ params }: ArtifactPageProps) {
                       {section.handoffs && (
                         <div className="md:col-span-2">
                           <ArtifactHandoffs items={section.handoffs} />
+                        </div>
+                      )}
+                      {section.componentShowcase && (
+                        <div className="md:col-span-2">
+                          <ArtifactComponentShowcase showcase={section.componentShowcase} />
                         </div>
                       )}
                     </section>

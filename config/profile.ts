@@ -9,6 +9,16 @@ export const profile = {
   location: "Bochum, North Rhine-Westphalia, Germany",
   workModes: "On-site and remote",
   openRoles: ["Software Engineer", "Full-Stack Engineer", "Frontend Engineer", "AI Engineer"],
+  education: {
+    degree: "Master’s in IT Management",
+    institution: "Berlin School of Business and Innovation",
+    location: "Berlin, Germany",
+    period: "2023–2025",
+  },
+  languages: [
+    { name: "English", proficiency: "Full professional proficiency" },
+    { name: "German", proficiency: "Professional working proficiency" },
+  ],
   socialLinks: {
     github: "https://github.com/gitsheyno",
     linkedin: "https://de.linkedin.com/in/shayan-heidary",

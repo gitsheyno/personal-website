@@ -6,3 +6,4 @@ export { PosterhausArchitectureDiagram } from "./components/PosterhausArchitectu
 export { ServiceApiArchitectureDiagram } from "./components/ServiceApiArchitectureDiagram";
 export { ManagementPanelArchitectureDiagram } from "./components/ManagementPanelArchitectureDiagram";
 export { ArtifactHandoffs } from "./components/ArtifactHandoffs";
+export { ArtifactComponentShowcase } from "./components/ArtifactComponentShowcase";

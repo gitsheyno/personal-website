@@ -9,6 +9,19 @@ export interface ArtifactHandoff {
   responsibility: string;
 }
 
+export interface ArtifactComponentShowcase {
+  browseUrl: string;
+  groups: {
+    id: string;
+    title: string;
+    items: {
+      name: string;
+      href: string;
+      description: string;
+    }[];
+  }[];
+}
+
 export interface ArtifactCaseStudySection {
   id: string;
   title: string;
@@ -16,13 +29,15 @@ export interface ArtifactCaseStudySection {
   bullets?: string[];
   diagram?: "plothaus-architecture" | "posterhaus-architecture" | "service-api-architecture" | "management-panel-architecture";
   handoffs?: ArtifactHandoff[];
+  componentShowcase?: ArtifactComponentShowcase;
 }
 
 export interface ArtifactCaseStudy {
   introduction: string;
+  statusNote?: string;
   role: string;
   ownership?: {
-    summary: string;
+    summary?: string;
     bullets: string[];
   };
   seoTitle: string;
@@ -53,6 +68,7 @@ export interface PortfolioItem {
   technologies: string[];
   links: {
     demo?: string;
+    demoLabel?: string;
     source?: string;
   };
   category: ProjectCategory;

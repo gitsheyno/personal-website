@@ -6,7 +6,7 @@ export const siteConfig = {
   name: profile.name,
   title: `${profile.name} | Software Engineer in Bochum`,
   description:
-    `${profile.name} is a software engineer in Bochum building React storefronts, TypeScript APIs, and shared UI packages for digital commerce.`,
+    `${profile.name} is a software engineer in Bochum building e-commerce storefronts, TypeScript APIs, analytics interfaces, and shared UI libraries.`,
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? fallbackSiteUrl).replace(/\/$/, ""),
   locale: "en_US",
   socialImage: {
@@ -23,9 +23,11 @@ export const siteConfig = {
     "Software Engineer Bochum",
     "E-commerce Development",
     "API Development",
-    "React Component Library",
+    "UI Component Libraries",
+    "Analytics Interfaces",
     "TypeScript",
     "React",
+    "Vue.js",
     "Node.js",
     "Next.js",
   ],

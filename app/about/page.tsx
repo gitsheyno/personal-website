@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
+import { profile } from "@/config/profile";
 import { AboutPageView } from "@/features/about";
 import { SiteHeader } from "@/features/header";
 
 const title = `About | ${siteConfig.name}`;
-const description = `Learn about ${siteConfig.name}, a software engineer in Bochum working across e-commerce storefronts, TypeScript APIs, shared packages, logistics, and analytics.`;
+const description = `Meet ${siteConfig.name}, a software engineer in Bochum with a ${profile.education.degree} from Berlin. Explore work in commerce, analytics, and English- and German-speaking teams.`;
 
 export const metadata: Metadata = {
   title,

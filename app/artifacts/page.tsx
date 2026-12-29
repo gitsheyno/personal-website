@@ -5,7 +5,7 @@ import { SiteHeader } from "@/features/header";
 import { PortfolioSection, portfolioData } from "@/features/portfolio";
 
 const title = `Artifacts | ${siteConfig.name}`;
-const description = `Explore ${siteConfig.name}'s work on Posterhaus, the Druckhaus Management Panel, Service API, Plothaus, and shared React and TypeScript packages.`;
+const description = `Explore ${siteConfig.name}'s case studies across print storefronts, a shared commerce API, KNIME analytics and UI components, and internal logistics tools.`;
 const url = `${siteConfig.url}/artifacts`;
 
 const artifactsSchema = {
